@@ -1,0 +1,2839 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Questionnaire de maturité Data & IA</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <!-- SheetJS for Excel Import -->
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+
+  <style>
+    :root {
+      /* Light Theme Palette */
+      --bg-page: #f0f4f8;
+      --bg-card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #06b6d4;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --muted: #64748b;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --shadow-glow: 0 0 20px rgba(37, 99, 235, 0.15);
+      --gradient-primary: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+
+      /* Dashboard Background */
+      --dashboard-bg: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: #f8fafc;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.06) 0px, transparent 50%);
+      background-attachment: fixed;
+      background-size: cover;
+      color: var(--text);
+      line-height: 1.5;
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    /* Navigation Bar */
+    .main-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-logo {
+      font-size: 18px;
+      font-weight: 700;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-logo img {
+      height: 28px;
+      width: auto;
+    }
+
+    button,
+    a,
+    .tab-button,
+    .toggle-btn,
+    input {
+      /* Interactive hover cursor */
+      cursor: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 3L10.07 19.97L12.58 12.58L19.97 10.07L3 3Z' fill='%230f172a' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E"), pointer;
+    }
+
+    .page {
+      max-width: 1240px;
+      margin: 32px auto;
+      padding: 0 16px 32px;
+    }
+
+    /* Header Styling - Glass Bar for Actions */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      /* Center align for clean look */
+      margin-bottom: 32px;
+      gap: 24px;
+      padding: 24px 0;
+    }
+
+    header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0 0 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    /* Icon Beautification */
+    header h1 span.icon,
+    .title-icon {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      /* Prevent shrink */
+      border-radius: 8px;
+      /* Softer square */
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(37, 99, 235, 0.1);
+      /* Light blue bg */
+      color: var(--primary);
+      /* Primary Colored Icon */
+      border: 1px solid rgba(37, 99, 235, 0.1);
+    }
+
+    header h1 span.icon svg,
+    .title-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    header h1 span.icon {
+      font-size: 18px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #ffffff;
+    }
+
+    header .subtitle {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+      justify-content: flex-end;
+    }
+
+    .reco-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 600;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-right: 8px;
+      min-width: 40px;
+    }
+
+    .reco-badge.improvement {
+      background: #fff7ed;
+      /* Orange-50 */
+      color: #c2410c;
+      /* Orange-700 */
+      border: 1px solid #fed7aa;
+    }
+
+    .reco-badge.excellence {
+      background: #f0fdf4;
+      /* Green-50 */
+      color: #15803d;
+      /* Green-700 */
+      border: 1px solid #bbf7d0;
+    }
+
+    .reco-text {
+      flex: 1;
+    }
+
+    /* Inputs & Controls */
+    label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #94a3b8;
+      display: block;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      padding: 10px 14px;
+      border-radius: 8px;
+      /* Consistent radius */
+      border: 1px solid var(--border);
+      font-size: 14px;
+      width: 100%;
+      background: #ffffff;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .company-input {
+      min-width: 240px;
+    }
+
+    button {
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #fff;
+      padding: 8px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.25);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      white-space: nowrap;
+    }
+
+    /* Buttons */
+    button {
+      border-radius: 999px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 5px rgba(37, 99, 235, 0.3);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(37, 99, 235, 0.4);
+    }
+
+    /* Secondary / Ghost Button */
+    button.secondary {
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--primary);
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-sm);
+    }
+
+    button.secondary:hover {
+      background: #fff;
+      color: var(--primary-dark);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+
+    button.secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary-soft);
+      box-shadow: none;
+    }
+
+    button.secondary:hover {
+      background: var(--primary-soft);
+      transform: none;
+      box-shadow: none;
+    }
+
+    button .icon {
+      font-size: 13px;
+    }
+
+    /* Tabs */
+    .tabs-container {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      padding: 4px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      display: inline-flex;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 30px rgba(148, 163, 184, 0.25);
+      backdrop-filter: blur(12px);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+    }
+
+    .tab-button {
+      padding: 7px 16px;
+      font-size: 13px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    /* Main Tabs (Questionnaire / Dashboard) */
+    .tabs-container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-full);
+      padding: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      display: inline-flex;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-button {
+      padding: 8px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: var(--radius-full);
+      color: var(--muted);
+      gap: 8px;
+    }
+
+    .tab-button.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      transform: none;
+      /* simpler transition */
+    }
+
+    .tab-button span.icon {
+      font-size: 12px;
+    }
+
+    /* Subtabs */
+    .subtabs-container {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      /* Scrollbar space */
+      border-bottom: 1px solid var(--border);
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+
+    .subtab-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 12px;
+      white-space: nowrap;
+      color: var(--muted);
+      font-weight: 500;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .subtab-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .subtab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: rgba(37, 99, 235, 0.2);
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .subtab-btn.completed {
+      background: #f0fdf4;
+      /* Green-50 */
+      color: #15803d;
+      /* Green-700 */
+      border-color: #bbf7d0;
+    }
+
+    .subtab-btn.completed.active {
+      background: #ffffff;
+      color: #15803d;
+      border-color: #15803d;
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.15);
+    }
+
+    /* Table Improvements */
+    .table-container {
+      border: none;
+      background: transparent;
+      max-height: 70vh;
+    }
+
+    table {
+      border-collapse: collapse;
+      /* Standard */
+      border-spacing: 0;
+    }
+
+    thead {
+      background: transparent;
+      /* Cleaner header */
+      border-bottom: 2px solid var(--border);
+    }
+
+    thead th {
+      background: var(--bg-card);
+      /* Sticky fix */
+      padding-top: 12px;
+      padding-bottom: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr {
+      background: var(--bg-card);
+      border-bottom: 1px solid #f1f5f9;
+      transition: background-color 0.15s;
+    }
+
+    tr:hover {
+      background: #f8fafc !important;
+      /* Touch of interaction */
+    }
+
+    tr:last-child {
+      border-bottom: none;
+    }
+
+    td {
+      padding: 16px 16px;
+      vertical-align: middle;
+    }
+
+    /* Specific Column Tweaks */
+    .question-cell {
+      font-size: 14px;
+      font-weight: 500;
+      color: #334155;
+      line-height: 1.5;
+      max-width: 450px;
+    }
+
+    .toggles-container {
+      gap: 6px;
+    }
+
+    .toggle-btn {
+      width: 32px;
+      height: 32px;
+      font-size: 12px;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      color: #64748b;
+    }
+
+    .toggle-btn:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+
+    .toggle-btn.active {
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transform: scale(1.05);
+      /* Slightly less aggressive scale */
+      border: none;
+    }
+
+    /* Hide Dimension Col since we have tabs now */
+    .dim-col {
+      display: none;
+    }
+
+
+    .tab-wrapper {
+      margin-top: 10px;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 16px 18px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      color: #1e293b;
+    }
+
+    /* Questionnaire table */
+    .table-container {
+      max-height: 65vh;
+      overflow: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    thead {
+      position: sticky;
+      top: 0;
+      background: linear-gradient(180deg, #f3f6ff 0, #e5edff 100%);
+      z-index: 1;
+    }
+
+    th,
+    td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #edf0f7;
+      vertical-align: top;
+    }
+
+    th {
+      text-align: left;
+      font-weight: 600;
+      font-size: 11px;
+      color: #374151;
+      white-space: nowrap;
+    }
+
+    tr:nth-child(even) td {
+      background: #fbfcff;
+    }
+
+    .id-col {
+      width: 40px;
+      text-align: right;
+      color: #6b7280;
+    }
+
+    .score-col {
+      width: 80px;
+    }
+
+    .comment-col {
+      width: 220px;
+    }
+
+    .score-input {
+      display: none;
+    }
+
+    .toggles-container {
+      display: flex;
+      gap: 4px;
+    }
+
+    .toggle-btn {
+      width: 28px;
+      height: 28px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .toggle-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .toggle-btn.active {
+      color: white;
+      border-color: transparent;
+      transform: scale(1.1);
+    }
+
+    .toggle-btn[data-val='1'].active {
+      background: #fee2e2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+    }
+
+    .toggle-btn[data-val='2'].active {
+      background: #ffedd5;
+      color: #ea580c;
+      border: 1px solid #fed7aa;
+    }
+
+    .toggle-btn[data-val='3'].active {
+      background: #fef9c3;
+      color: #ca8a04;
+      border: 1px solid #fde047;
+    }
+
+    .toggle-btn[data-val='4'].active {
+      background: #dcfce7;
+      color: #16a34a;
+      border: 1px solid #bbf7d0;
+    }
+
+    .toggle-btn[data-val='5'].active {
+      background: #15803d;
+      color: white;
+      border: 1px solid #166534;
+    }
+
+    .toggle-btn[data-val='?'].active {
+      background: #94a3b8;
+      color: white;
+      border: 1px solid #64748b;
+    }
+
+    .comment-input {
+      width: 100%;
+      min-width: 160px;
+    }
+
+    /* HIDDEN WEIGHT COLUMNS: Remove this block to show weight columns */
+    #questionsBody tr td:nth-child(n+7),
+    thead tr th:nth-child(n+7) {
+      display: none;
+    }
+
+    /* END HIDDEN WEIGHT COLUMNS */
+
+    .importance-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+    }
+
+    .importance-pill span.icon {
+      font-size: 9px;
+    }
+
+    .importance-Fondation {
+      background: #ecf3ff;
+      border-color: #c5d5ff;
+    }
+
+    .importance-Industrialisation {
+      background: #e6f6ec;
+      border-color: #bddfc8;
+    }
+
+    .importance-Scalabilite {
+      background: #fff7e7;
+      border-color: #f3d9a4;
+    }
+
+    .importance-Innovation {
+      background: #f9edff;
+      border-color: #e1bdf5;
+    }
+
+    /* =========================
+       DASHBOARD + FOND TEMPLATE
+       ========================= */
+    .dashboard-shell {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      border: 1px solid var(--border);
+      background: var(--dashboard-bg);
+      /* Clean gradient */
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Remove overlay */
+    .dashboard-shell::after {
+      display: none;
+    }
+
+    .dashboard-header,
+    .dashboard-main,
+    .recommendations-section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .dashboard-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .dashboard-title {
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dashboard-title span.icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .dashboard-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .dashboard-company {
+      text-align: right;
+    }
+
+    .dashboard-company-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .dashboard-company-name {
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .dashboard-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.6fr);
+      /* Adjusted ratio slightly */
+      gap: 18px;
+      margin-top: 6px;
+      align-items: start;
+      /* PREVENT STRETCHING: Align items to top */
+    }
+
+    @media (max-width: 900px) {
+      .dashboard-main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .score-panel,
+    .chart-card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      padding: 20px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      /* Softer shadow */
+    }
+
+    .score-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .score-panel-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .score-panel-subtitle {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .score-global-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .score-global-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .score-global {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .score-global-level {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .scoreboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .scoreboard-table th,
+    .scoreboard-table td {
+      border-bottom: 1px solid #edf0f7;
+      padding: 4px 4px;
+      font-size: 11px;
+    }
+
+    .scoreboard-table th {
+      text-align: left;
+      color: #6b7280;
+      font-weight: 600;
+    }
+
+    .scoreboard-table td:first-child {
+      font-weight: 500;
+    }
+
+    .score-value {
+      text-align: right;
+      white-space: nowrap;
+      width: 46px;
+    }
+
+    .score-bar-cell {
+      width: 130px;
+    }
+
+    .score-bar-wrapper {
+      width: 100%;
+      height: 8px;
+      background: #eef2ff;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #e0e7ff;
+    }
+
+    .score-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9);
+      transition: width 0.25s ease;
+    }
+
+    .tag-level {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      background: #f9fafb;
+    }
+
+    .tag-level.low {
+      border-color: rgba(220, 38, 38, 0.25);
+      color: var(--danger);
+      background: #fef2f2;
+    }
+
+    .tag-level.mid {
+      border-color: rgba(245, 158, 11, 0.3);
+      color: var(--warning);
+      background: #fffbeb;
+    }
+
+    .tag-level.high {
+      border-color: rgba(21, 128, 61, 0.25);
+      color: var(--success);
+      background: #ecfdf3;
+    }
+
+    .tag-level span.icon {
+      font-size: 10px;
+    }
+
+    .chart-card {
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .chart-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      background: #f9fafb;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge span.icon {
+      font-size: 9px;
+    }
+
+    .chart-wrapper {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Recommendations Section */
+    .recommendations-section {
+      margin-top: 16px;
+      /* Reduced from 24px */
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      /* Reduced from 24px 28px */
+      border: 2px solid rgba(37, 99, 235, 0.2);
+      box-shadow: 0 8px 32px rgba(37, 99, 235, 0.15);
+    }
+
+    .recommendations-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid rgba(37, 99, 235, 0.1);
+    }
+
+    .recommendations-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+    }
+
+    .recommendations-content {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #374151;
+    }
+
+    .recommendations-greeting {
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .recommendations-greeting strong {
+      color: var(--primary);
+    }
+
+    .recommendations-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .recommendation-item {
+      position: relative;
+      padding: 16px 20px 16px 50px;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .recommendation-item:hover {
+      transform: translateX(4px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+    }
+
+    /* Hide Importance Column (6th) */
+    #tab-questions table th:nth-child(6),
+    #tab-questions table td:nth-child(6) {
+      display: none !important;
+    }
+
+    .recommendation-item::before {
+      content: "→";
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .recommendation-item strong {
+      color: #0c4a6e;
+      font-weight: 600;
+    }
+
+    /* Level Description Box */
+    .level-description-box {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      font-size: 12px;
+      color: #334155 !important;
+      border-radius: 4px;
+      line-height: 1.4;
+      display: none;
+      /* Hidden by default */
+    }
+
+    .question-text {
+      font-weight: 500;
+      color: #1e293b;
+    }
+
+    /* CTA Section - Light Card Style */
+    .cta-section {
+      margin-top: 32px;
+      /* Match .card style */
+      background: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+      /* Match shadow-soft */
+      position: relative;
+      overflow: hidden;
+      color: #1e293b;
+    }
+
+    .cta-section::before {
+      display: none;
+      /* Remove noise */
+    }
+
+    .cta-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      /* Simple dark text */
+      background: none;
+      -webkit-text-fill-color: initial;
+      color: #1e293b;
+    }
+
+
+    .cta-desc {
+      font-size: 15px;
+      color: #64748b;
+      /* slate-500 */
+      margin-bottom: 24px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    /* Standard primary button for CTA */
+    .btn-glow {
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+      color: white;
+      font-weight: 600;
+      padding: 10px 24px;
+      font-size: 14px;
+      border: none;
+    }
+
+    .btn-glow:hover {
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+      transform: translateY(-1px);
+    }
+
+
+    /* Weight Legend */
+    .weight-legend {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #fef3c7;
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #78350f;
+    }
+
+    .weight-legend-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #92400e;
+    }
+
+    .weight-legend-title .icon {
+      font-size: 14px;
+    }
+
+    .weight-legend-content {
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .weight-legend-content p {
+      margin: 4px 0;
+    }
+
+    .weight-legend-list {
+      margin: 6px 0;
+      padding-left: 18px;
+    }
+
+    .weight-legend-list li {
+      margin: 3px 0;
+    }
+
+    .weight-legend-list strong {
+      color: #92400e;
+    }
+
+    .weight-legend-note {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(146, 64, 14, 0.2);
+      font-size: 10px;
+      font-style: italic;
+    }
+
+    /* Global Background Image Styles - Hidden on Screen */
+    .print-bg-img {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 210mm;
+      height: 297mm;
+      z-index: -1;
+      object-fit: cover;
+      display: none !important;
+      /* Force hidden on screen */
+    }
+
+    /* =========================
+       PRINT A4 PORTRAIT + FOND
+       ========================= */
+    /* Marketing Greeting */
+    .dashboard-greeting {
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border-left: 5px solid var(--primary);
+      padding: 16px 20px;
+      /* Reduced padding */
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      margin-bottom: 24px;
+      margin-top: 100px;
+      /* Increased to clear logo */
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .greeting-icon-box {
+      width: 40px;
+      /* Smaller icon box */
+      height: 40px;
+      background: rgba(37, 99, 235, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .greeting-icon {
+      font-size: 20px;
+      /* Smaller icon */
+      color: var(--primary);
+    }
+
+    .greeting-content {
+      flex: 1;
+    }
+
+    .greeting-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .greeting-subtitle {
+      font-size: 15px;
+      color: #64748b;
+      font-weight: 400;
+    }
+
+    /* Language toggle button */
+    .lang-toggle {
+      display: inline-flex;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: #f9fafb;
+    }
+
+    .lang-btn {
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .lang-btn:hover:not(.active) {
+      background: var(--primary-soft);
+    }
+
+    /* Hide print bg on screen */
+    .print-bg-img {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+      }
+
+      html,
+      body {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: transparent !important;
+      }
+
+      .print-bg-img {
+        display: block !important;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 210mm;
+        height: 297mm;
+        z-index: -10;
+        object-fit: fill;
+      }
+
+      .no-print,
+      .main-nav {
+        display: none !important;
+      }
+
+      .tab-content {
+        display: none !important;
+      }
+
+      .dashboard-header {
+        display: none !important;
+      }
+
+      /* White Containers - No Shadow */
+      .score-panel,
+      .chart-card,
+      .recommendations-section {
+        background: white !important;
+        box-shadow: none !important;
+        border-radius: 8px !important;
+        position: relative;
+        z-index: 5;
+      }
+
+      /* Recommendation Items - No Shadow */
+      .recommendation-item {
+        box-shadow: none !important;
+      }
+
+      /* Lighter Blue Greeting Card - No Shadow */
+      .dashboard-greeting {
+        background: #f6faff !important;
+        box-shadow: none !important;
+        border-radius: 8px !important;
+        position: relative;
+        z-index: 5;
+      }
+
+      /* CTA Section - Force Visibility */
+      .cta-section {
+        display: block !important;
+        background: white !important;
+        color: black !important;
+        border: 2px solid #0f172a !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+
+      dialog::backdrop {
+        background: rgba(15, 23, 42, 0.4);
+        backdrop-filter: blur(2px);
+      }
+
+      dialog {
+        display: none !important;
+      }
+
+      .cta-desc {
+        color: #334155 !important;
+      }
+
+      .cta-title {
+        background: none !important;
+        -webkit-text-fill-color: black !important;
+        color: black !important;
+      }
+
+      .cta-buttons {
+        display: none !important;
+      }
+
+      /* Hide buttons in print (can't click paper) */
+
+      .print-bg-img {
+        display: block !important;
+      }
+
+      .page {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        overflow: hidden !important;
+      }
+
+      #tab-dashboard {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        page-break-inside: avoid !important;
+      }
+
+      .dashboard-shell {
+        margin: 0 !important;
+        /* Increased bottom padding to 120mm to ensure it clears the footer */
+        padding: 40mm 10mm 120mm 10mm !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        height: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: none !important;
+        /* Reduced zoom slightly to fit more vertical content without overlap */
+        zoom: 0.50;
+      }
+
+      .dashboard-shell::after {
+        background: none !important;
+      }
+
+      .dashboard-main {
+        grid-template-columns: 1.2fr 1fr !important;
+        gap: 6px !important;
+      }
+
+      .dashboard-greeting {
+        margin-top: 150px !important;
+        /* Force huge gap for logo in print */
+        margin-bottom: 20px !important;
+        padding: 0 !important;
+        /* Removed padding */
+        background: transparent !important;
+        /* Transparent in print too */
+      }
+
+
+
+      .dashboard-shell {
+        font-size: 18px !important;
+      }
+
+      .greeting-subtitle {
+        font-size: 12px !important;
+      }
+
+      .chart-card {
+        min-height: 180px !important;
+      }
+
+      .recommendations-section {
+        margin-top: 14px !important;
+        padding: 14px 18px !important;
+      }
+
+      .recommendations-title {
+        font-size: 16px !important;
+      }
+
+      .recommendation-item {
+        padding: 10px 14px 10px 40px !important;
+        font-size: 11px !important;
+      }
+
+      .dashboard-main,
+      .score-panel,
+      .chart-card,
+      .recommendations-section {
+        page-break-inside: avoid !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav class="main-nav">
+    <div class="nav-logo">
+      <img src="favicon.png" alt="BayBridgeDigital">
+      BayBridgeDigital
+    </div>
+
+    <!-- Right side controls -->
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <!-- Language Toggle -->
+      <div class="lang-toggle" style="background: transparent; border: none;">
+        <button class="lang-btn active" onclick="setLanguage('fr')">FR</button>
+        <span style="color:#cbd5e1; margin: 0 4px;">|</span>
+        <button class="lang-btn" onclick="setLanguage('en')">EN</button>
+      </div>
+
+      <!-- Divider -->
+      <div style="width:1px; height: 24px; background: #e2e8f0;"></div>
+
+      <!-- Company Name -->
+      <div style="display: flex; flex-direction: column;">
+        <label for="companyName" data-i18n="companyLabel"
+          style="font-size: 9px; margin-bottom: 2px; color: #64748b;">Entreprise</label>
+        <input id="companyName" type="text" class="company-input" data-i18n-placeholder="companyPlaceholder"
+          placeholder="Nom du client"
+          style="width: 140px; padding: 6px 10px; font-size: 13px; border: 1px solid #cbd5e1; background: white; border-radius: 8px;" />
+      </div>
+
+      <!-- Hidden context selectors -->
+      <div style="display: none;">
+        <input type="hidden" id="industrySelect" value="" />
+        <input type="hidden" id="sizeSelect" value="" />
+      </div>
+
+      <!-- Divider -->
+      <div style="width:1px; height: 24px; background: #e2e8f0;"></div>
+
+      <!-- Dashboard Button -->
+      <button type="button" class="secondary"
+        style="background: transparent; border: none; box-shadow: none; padding: 8px; width: 32px; height: 32px; border-radius: 8px; justify-content: center;"
+        title="Voir Dashboard" onclick="document.querySelector('[data-tab=&quot;tab-dashboard&quot;]').click()">
+        <i data-lucide="layout-dashboard" style="width:18px; height:18px;"></i>
+      </button>
+
+      <!-- PDF Button -->
+      <button type="button" style="padding: 8px 16px; height: 36px; border-radius: 10px; font-size: 13px;"
+        onclick="document.getElementById('exportModal').showModal()">
+        <i data-lucide="download" style="width: 16px; height: 16px;"></i>
+        <span data-i18n="exportPdf">PDF</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Print Background Image (Visible only in print) -->
+  <img src="dashboard-template.jpg" class="print-bg-img" alt="" />
+  <div class="page" style="padding-top: 80px;">
+    <!-- Hidden old header -->
+    <header class="no-print" style="display: none;"></header>
+
+    <!-- Export Modal -->
+    <dialog id="exportModal"
+      style="border: none; border-radius: 16px; padding: 0; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); width: 400px; max-width: 90vw; background: white;  backdrop-filter: blur(4px);">
+      <div style="padding: 24px; text-align: center;">
+        <div
+          style="width: 48px; height: 48px; background: #e0f2fe; border-radius: 50%; color: #0284c7; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px auto;">
+          <i data-lucide="rocket" style="width: 24px; height: 24px;"></i>
+        </div>
+        <h3 style="margin: 0 0 12px 0; font-size: 20px; font-weight: 700; color: #0f172a;">Passez à l'étape
+          supérieure
+        </h3>
+        <p style="margin: 0 0 24px 0; font-size: 14px; color: #64748b; line-height: 1.5;">
+          Ce diagnostic est une première étape. Nos experts peuvent réaliser un audit approfondi de votre
+          organisation.
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <button onclick="window.open('https://example.com/book', '_blank')"
+            style="background: linear-gradient(135deg, #2563eb, #0ea5e9); color: white; border: none; padding: 12px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i> Réserver un Audit
+          </button>
+          <button onclick="document.getElementById('exportModal').close(); setTimeout(() => window.print(), 150);"
+            style="background: #f1f5f9; color: #475569; border: none; padding: 12px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <i data-lucide="printer" style="width: 16px; height: 16px;"></i> Télécharger le Rapport
+          </button>
+        </div>
+        <button onclick="document.getElementById('exportModal').close()"
+          style="margin-top: 16px; background: none; border: none; font-size: 12px; color: #94a3b8; cursor: pointer;">Annuler</button>
+      </div>
+      <script>
+        // Auto-close when clicking outside
+        document.getElementById('exportModal').addEventListener('click', (e) => {
+          if (e.target === e.currentTarget) e.currentTarget.close();
+        });
+      </script>
+    </dialog>
+
+    <div class="no-print">
+      <!-- Import Excel Button -->
+
+      <div class="tabs-container">
+        <div class="tabs">
+          <button class="tab-button active" data-tab="tab-questions">
+            <i data-lucide="clipboard-list" style="width: 16px; height: 16px;"></i>
+            <span data-i18n="tabQuestionnaire">Questionnaire</span>
+          </button>
+          <button class="tab-button" data-tab="tab-dashboard">
+            <i data-lucide="layout-dashboard" style="width: 16px; height: 16px;"></i>
+            <span data-i18n="tabDashboard">Dashboard</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-wrapper">
+      <!-- Onglet 1 : Questionnaire -->
+      <section id="tab-questions" class="tab-content active">
+        <div class="card">
+          <p style="font-size:12px; color:var(--muted); margin-top:0; margin-bottom:10px;"
+            data-i18n="questionnaireInstruction">
+            Saisissez un score entre 1 et 5 pour chaque question (optionnellement des commentaires). Le dashboard
+            se met
+            à jour automatiquement.
+          </p>
+
+          <!-- Dimension Subtabs -->
+          <div id="dimensionSubtabs" class="subtabs-container">
+            <!-- Buttons injected by JS -->
+          </div>
+
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <!-- Removed ID Column -->
+                  <!-- Hidden Dimension Column -->
+                  <th class="dim-col" data-i18n="thDimension">Dimension</th>
+                  <th data-i18n="thQuestion">Question</th>
+                  <th class="score-col" data-i18n="thScore">Score (1–5)</th>
+                  <th class="comment-col" data-i18n="thComment">Points d'attention</th>
+                  <!-- REMOVED IMPORTANCE COLUMN -->
+                  <!-- HIDDEN: Uncomment to show weight columns
+                  <th>Poids défaut</th>
+                  <th>Poids novice</th>
+                  <th>Poids intermédiaire</th>
+                  <th>Poids avancé</th>
+                  <th>Poids leader</th>
+                  -->
+                </tr>
+              </thead>
+
+              <!-- ✅ ICI tu recolle exactement ton <tbody> avec les 64 questions -->
+              <tbody id="questionsBody">
+                <!-- Questions will be rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Navigation Footer -->
+          <div
+            style="margin-top: 20px; display: flex; justify-content: space-between; border-top: 1px solid #e2e8f0; padding-top: 20px;">
+            <button id="btnPrevDim" onclick="prevDimension()" class="btn-secondary"
+              style="display: none; gap: 8px; padding: 12px 24px; border-radius: 99px;">
+              <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+              <span data-i18n="prevBtn">Précédent</span>
+            </button>
+            <button id="btnNextDim" onclick="nextDimension()" class="btn-glow"
+              style="margin-left: auto; display: flex; gap: 8px; padding: 12px 24px; border-radius: 99px;">
+              <span data-i18n="nextBtn">Suivant</span>
+              <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+            </button>
+          </div>
+
+          <!-- Import Excel Button (Restored) -->
+          <div class="actions-row"
+            style="margin-top: 16px; margin-bottom: 24px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <input type="file" id="excelInput" accept=".xlsx, .xls" style="display: none;"
+              onchange="importFromExcel(event)">
+            <button class="btn btn-secondary" onclick="document.getElementById('excelInput').click()">
+              <i data-lucide="file-spreadsheet" style="width: 16px; height: 16px;"></i> Importer Excel
+            </button>
+
+            <!-- DEMO BUTTONS -->
+            <div style="margin-left: auto; display: flex; gap: 8px; align-items: center;">
+              <span class="text-muted" style="font-size: 12px; margin-right: 5px;">MODE DÉMO :</span>
+              <button class="btn btn-sm"
+                style="background: rgba(34, 197, 94, 0.2); border: 1px solid rgba(34, 197, 94, 0.4); color: #166534; display: flex; align-items: center; gap: 5px;"
+                onclick="loadMockData('STARTER')">
+                <i data-lucide="sprout" style="width: 14px; height: 14px;"></i> Débutant
+              </button>
+              <button class="btn btn-sm"
+                style="background: rgba(168, 85, 247, 0.2); border: 1px solid rgba(168, 85, 247, 0.4); color: #6b21a8; display: flex; align-items: center; gap: 5px;"
+                onclick="loadMockData('SCALEUP')">
+                <i data-lucide="rocket" style="width: 14px; height: 14px;"></i> Scale-Up
+              </button>
+              <button class="btn btn-sm"
+                style="background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(59, 130, 246, 0.4); color: #1e40af; display: flex; align-items: center; gap: 5px;"
+                onclick="loadMockData('LEADER')">
+                <i data-lucide="building-2" style="width: 14px; height: 14px;"></i> Leader
+              </button>
+            </div>
+          </div>
+
+          <!-- Weight Legend (inchangée) -->
+          <!-- HIDDEN: Weight legend - uncomment to show
+          <div class="weight-legend">
+            <div class="weight-legend-title">
+              <span class="icon">ⓘ</span>
+              <strong>Explication des poids :</strong>
+            </div>
+            <div class="weight-legend-content">
+              <p>Les colonnes de poids permettent d'ajuster l'importance de chaque question selon le niveau de maturité
+                visé :</p>
+              <ul class="weight-legend-list">
+                <li><strong>Poids défaut</strong> : Pondération standard utilisée pour le calcul du score global</li>
+                <li><strong>Poids novice</strong> : Questions prioritaires pour les organisations débutantes en Data &
+                  IA</li>
+                <li><strong>Poids intermédiaire</strong> : Questions clés pour structurer votre approche Data</li>
+                <li><strong>Poids avancé</strong> : Focus sur l'industrialisation et les bonnes pratiques</li>
+                <li><strong>Poids leader</strong> : Critères d'excellence pour les organisations matures</li>
+              </ul>
+              <p class="weight-legend-note">► <em>Le dashboard utilise actuellement le "Poids défaut" pour calculer les
+                  scores.</em></p>
+            </div>
+          </div>
+          -->
+        </div>
+      </section>
+
+      <!-- Onglet 2 : Dashboard -->
+      <section id="tab-dashboard" class="tab-content">
+        <div class="dashboard-shell">
+          <div class="dashboard-header">
+            <div class="dashboard-title-block">
+              <div class="dashboard-title">
+                <i data-lucide="layout-dashboard" style="width: 20px; height: 20px; color: var(--primary);"></i>
+                <span>Dashboard de maturité</span>
+              </div>
+              <div class="dashboard-subtitle">
+                Score global et scores par dimension, pondérés par les poids par défaut.
+              </div>
+            </div>
+            <div class="dashboard-company">
+              <div class="dashboard-company-label">Entreprise</div>
+              <div class="dashboard-company-name" id="companyNameDisplay">Non renseignée</div>
+            </div>
+          </div>
+
+          <!-- Recommendations Section (Moved to Top) -->
+          <!-- Greeting Section -->
+          <!-- Greeting Section -->
+          <div class="dashboard-greeting">
+            <div class="greeting-icon-box">
+              <i data-lucide="user" style="width: 24px; height: 24px;"></i>
+            </div>
+            <div class="greeting-content">
+              <div class="greeting-title">
+                <span data-i18n="greetingHello">Bonjour</span> <span id="greetingNameDisplay">Client</span>,
+              </div>
+              <div class="greeting-subtitle" data-i18n="greetingResults">
+                Voici vos résultats détaillés suite au questionnaire de maturité Data & IA.
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-main">
+            <!-- Left Column: Scoreboard + Recommendations -->
+            <div class="left-column" style="display: flex; flex-direction: column; gap: 20px;">
+
+              <!-- Scoreboard -->
+              <div class="score-panel">
+                <div class="score-panel-header">
+                  <div>
+                    <div class="score-panel-title" data-i18n="globalScore">Score global</div>
+                    <div class="score-panel-subtitle">Moyenne pondérée sur l’ensemble du questionnaire</div>
+                  </div>
+                  <div class="score-global-wrapper">
+                    <div class="score-global-label">Score</div>
+                    <div class="score-global" id="globalScore">–</div>
+                    <div class="score-global-level" id="globalLevel" data-i18n="notEvaluated">Non évalué</div>
+                  </div>
+                </div>
+                <table class="scoreboard-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="dimension">Dimension</th>
+                      <th class="score-value" data-i18n="score">Score</th>
+                      <th class="score-bar-cell" data-i18n="profile">Profil</th>
+                      <th data-i18n="level">Niveau</th>
+                    </tr>
+                  </thead>
+                  <tbody id="scoreboardBody"></tbody>
+                </table>
+              </div>
+
+              <!-- Recommendations Section (Now in Left Column) -->
+              <div class="recommendations-section" id="recommendationsSection"
+                style="background: white; border-radius: 16px; border: 1px solid rgba(148, 163, 184, 0.4); padding: 20px; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);">
+                <div class="recommendations-header"
+                  style="border-bottom: 1px solid #f1f5f9; padding-bottom: 12px; margin-bottom: 12px;">
+                  <h3 class="recommendations-title" data-i18n="recommendationsTitle" style="font-size: 16px;">
+                    Recommandations</h3>
+                </div>
+                <div class="recommendations-content" id="recommendationsContent" style="font-size: 12px;">
+                  <p data-i18n="recommendationsIntro" style="margin-top: 0; color: #64748b;">Sur la base de vos
+                    résultats :</p>
+                  <div id="recommendationsList" class="recommendations-list"
+                    style="display: flex; flex-direction: column; gap: 10px;"></div>
+                </div>
+              </div>
+
+              <!-- Expertise Card (Moved Below Recommendations) -->
+              <div class="expert-card"
+                style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-radius: 16px; padding: 20px; color: white; margin-top: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                  <div
+                    style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <i data-lucide="award" style="width: 20px; height: 20px; color: #60a5fa;"></i>
+                  </div>
+                  <h3 style="margin: 0; font-size: 15px; font-weight: 600; color:white;">Expertise
+                    BayBridgeDigital</h3>
+                </div>
+
+                <div style="font-size: 12px; color: #cbd5e1; line-height: 1.5; margin-bottom: 16px;">
+                  Nos experts sont à votre disposition pour analyser ces résultats en détail et construire votre
+                  feuille
+                  de route.
+                </div>
+
+                <a href="mailto:success@baybridgedigital.com"
+                  style="background: white; color: #0f172a; padding: 8px 16px; border-radius: 999px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; width: 100%; justify-content: center;">
+                  <i data-lucide="mail" style="width: 14px; height: 14px;"></i> success@baybridgedigital.com
+                </a>
+              </div>
+
+            </div>
+
+            <!-- Charts Column -->
+            <div class="charts-column" style="display: flex; flex-direction: column; gap: 12px; height: 92%;">
+
+              <!-- Radar Chart -->
+              <div class="chart-card" style="flex: 0.8; min-height: 220px;">
+                <div class="chart-header">
+                  <div class="chart-title" data-i18n="chartTitle">Scores par dimension</div>
+                  <div class="badges">
+                    <span class="badge">
+                      <i data-lucide="square" style="width: 10px; height: 10px;"></i>
+                      <span data-i18n="chartBadge">Score moyen (0–5)</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="chart-wrapper">
+                  <canvas id="barChart"></canvas>
+                </div>
+              </div>
+
+              <!-- Benchmark Chart (ex-Positioning) -->
+              <div class="chart-card" style="flex: 0.6; min-height: 220px;">
+                <div class="chart-header">
+                  <div class="chart-title">
+                    <span data-i18n="posChartTitle">Benchmark</span>
+                    <span id="benchmarkIndustryLabel"
+                      style="font-weight: 400; color: var(--muted); margin-left: 6px; font-size: 0.9em;"></span>
+                  </div>
+                  <div class="badges">
+                    <span class="badge">
+                      <i data-lucide="crosshair" style="width: 10px; height: 10px;"></i>
+                      <span data-i18n="posChartBadge">Fondation vs Innovation</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="chart-wrapper">
+                  <canvas id="posChart"></canvas>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+
+
+
+          <!-- Expertise Banner (Bottom Full Width) -->
+
+        </div>
+      </section>
+
+      <script src="questions.js"></script>
+      <script src="benchmarks.js"></script>
+      <script src="mock-data.js"></script>
+      <script src="questions.js"></script>
+      <script src="benchmarks.js"></script>
+      <script src="mock-data.js"></script>
+      <script src="company-examples.js"></script>
+      <script>
+        // ========== TRANSLATIONS ==========
+        let currentLang = 'fr';
+
+        // Settings from URL or Defaults
+        const urlParams = new URLSearchParams(window.location.search);
+        let currentDomain = (urlParams.get('industry') || 'GLOBAL').toUpperCase();
+        let currentSize = (urlParams.get('size') || 'LARGE').toUpperCase();
+        let companyName = urlParams.get('company') || 'BayBridgeDigital';
+
+        // Set initial values
+        document.getElementById('companyName').value = companyName;
+        if (document.getElementById('industrySelect')) document.getElementById('industrySelect').value = currentDomain;
+        if (document.getElementById('sizeSelect')) document.getElementById('sizeSelect').value = currentSize;
+
+        const TRANSLATIONS = {
+          fr: {
+            headerTitle: "Diagnostic de maturité Data & IA",
+            headerSubtitle: "Saisissez les scores, puis basculez sur le dashboard.",
+            companyLabel: "Entreprise",
+            companyPlaceholder: "Nom du client",
+            viewDashboard: "Voir le dashboard",
+            exportPdf: "Exporter en PDF",
+            tabQuestionnaire: "Questionnaire",
+            tabDashboard: "Dashboard",
+            questionnaireInstruction: "Sélectionnez un score (1-5) ou '?' pour chaque question.",
+            dashboardTitle: "Dashboard de maturité",
+            dashboardSubtitle: "Score global et scores par dimension.",
+            greetingHello: "Bonjour",
+            greetingResults: "Voici vos résultats détaillés.",
+            globalScore: "Score global",
+            globalScoreSubtitle: "Moyenne pondérée",
+            dimension: "Dimension",
+            score: "Score",
+            profile: "Profil",
+            level: "Niveau",
+            chartTitle: "Scores par dimension",
+            chartBadge: "Score moyen (0–5)",
+            posChartTitle: "Matrice de Positionnement",
+            posChartBadge: "Fondation vs Innovation",
+            recommendationsTitle: "Recommandations personnalisées",
+            recommendationsIntro: "Sur la base de vos résultats :",
+            notEvaluated: "Non évalué",
+            notProvided: "Non renseignée",
+            client: "Client",
+            levelEmerging: "Émergent",
+            levelDeveloping: "En développement",
+            levelIntermediate: "Intermédiaire",
+            levelMature: "Mature",
+            levelAdvanced: "Avancé",
+            nextBtn: "Suivant",
+            prevBtn: "Précédent",
+            viewDashboard: "Voir Résultats",
+            viewDashboard: "Voir Résultats",
+            recoPlaceholder: "Veuillez compléter le questionnaire.",
+            recoFoundation: "<strong>Fondation urgente :</strong> Définissez une stratégie et une gouvernance de base.",
+            recoStructure: "<strong>Structuration nécessaire :</strong> Structurez votre démarche (qualité, plateforme).",
+            recoAccelerate: "<strong>Accélération :</strong> Industrialisez les cas d'usage et le MLOps.",
+            recoExcellence: "<strong>Excellence :</strong> Explorez l'IA générative et l'optimisation continue.",
+            thId: "ID",
+            thDimension: "Dimension",
+            thQuestion: "Question",
+            thScore: "Note",
+            thComment: "Points d'attention",
+            thImportance: "Importance"
+          },
+          en: {
+            headerTitle: "Data & AI Maturity Assessment",
+            headerSubtitle: "Enter scores, then switch to dashboard.",
+            companyLabel: "Company",
+            companyPlaceholder: "Client name",
+            viewDashboard: "View Dashboard",
+            exportPdf: "Export to PDF",
+            tabQuestionnaire: "Questionnaire",
+            tabDashboard: "Dashboard",
+            questionnaireInstruction: "Select a score (1-5) or '?' for each question.",
+            dashboardTitle: "Maturity Dashboard",
+            dashboardSubtitle: "Global and dimension scores.",
+            greetingHello: "Hello",
+            greetingResults: "Here are your detailed results.",
+            globalScore: "Global Score",
+            globalScoreSubtitle: "Weighted average",
+            dimension: "Dimension",
+            score: "Score",
+            profile: "Profile",
+            level: "Level",
+            chartTitle: "Scores by Dimension",
+            chartBadge: "Average score (0–5)",
+            posChartTitle: "Positioning Matrix",
+            posChartBadge: "Foundation vs Innovation",
+            recommendationsTitle: "Personalized Recommendations",
+            recommendationsIntro: "Based on your results:",
+            notEvaluated: "Not evaluated",
+            notProvided: "Not provided",
+            client: "Client",
+            levelEmerging: "Emerging",
+            levelDeveloping: "Developing",
+            levelIntermediate: "Intermediate",
+            levelMature: "Mature",
+            levelAdvanced: "Advanced",
+            nextBtn: "Next",
+            prevBtn: "Previous",
+            viewDashboard: "View Results",
+            viewDashboard: "View Results",
+            recoPlaceholder: "Please complete the questionnaire.",
+            recoFoundation: "<strong>Urgent Foundation:</strong> Define a strategy and basic governance.",
+            recoStructure: "<strong>Structuring Needed:</strong> Structure your approach (quality, platform).",
+            recoAccelerate: "<strong>Acceleration:</strong> Industrialize use cases and MLOps.",
+            recoExcellence: "<strong>Excellence:</strong> Explore GenAI and continuous optimization.",
+            thId: "ID",
+            thDimension: "Dimension",
+            thQuestion: "Question",
+            thScore: "Score",
+            thComment: "Attention Points",
+            thImportance: "Importance"
+          }
+        };
+
+        const DIMENSIONS = [
+          { name: "PURPOSE, VISION & STRATEGY", label: "Stratégie & Vision", labelEn: "Strategy & Vision" },
+          { name: "DATA ARCHITECTURE & CLOUD", label: "Architecture & Cloud", labelEn: "Architecture & Cloud" },
+          { name: "DATA ENGINEERING & INDUSTRIALIZATION", label: "Engineering & Indus", labelEn: "Engineering & Ops" },
+          { name: "GOVERNANCE, QUALITY & SECURITY", label: "Gouvernance & Sécurité", labelEn: "Governance & Security" },
+          { name: "ADVANCED ANALYTICS & BI", label: "Analytics & BI", labelEn: "Analytics & BI" },
+          { name: "MACHINE LEARNING & MLOPS", label: "Machine Learning", labelEn: "Machine Learning" },
+          { name: "GENERATIVE AI (GenAI)", label: "GenAI & LLM", labelEn: "GenAI & LLM" },
+          { name: "CULTURE, SKILLS & ORGANIZATION", label: "Culture & Organisation", labelEn: "Culture & Org" }
+        ];
+
+        let barChart;
+        let scatterChart;
+        // let currentDomain = "GLOBAL"; // Already declared above
+        let leadData = {};
+
+        // --- INIT TOGGLES & RENDER ---
+        function renderQuestions() {
+          const tbody = document.getElementById("questionsBody");
+          tbody.innerHTML = "";
+
+          // 1. Setup Subtabs
+          renderDimensionTabs();
+
+          QUESTIONS.forEach(q => {
+            const tr = document.createElement("tr");
+            tr.dataset.dimension = q.dimension; // Metadata for filtering
+
+            // ID - REMOVED
+
+            // Dimension - HIDDEN
+            const tdDim = document.createElement("td");
+            tdDim.textContent = q.dimension;
+            tdDim.className = "dim-col"; // Hide via CSS
+            tr.appendChild(tdDim);
+
+            // Question + Tooltip area for levels
+            const tdQ = document.createElement("td");
+            tdQ.className = "question-cell"; // Apply new style
+
+            const qText = document.createElement("div");
+            qText.className = "question-text";
+            qText.textContent = q.question;
+            tdQ.appendChild(qText);
+
+            // Description placeholder
+            const descBox = document.createElement("div");
+            descBox.className = "level-description-box";
+            descBox.id = `desc-${q.id}`;
+            descBox.style.display = 'none'; // Hidden by default
+            descBox.style.marginTop = '8px';
+            descBox.style.fontSize = '12px';
+            descBox.style.color = '#666';
+            descBox.style.fontStyle = 'italic';
+            tdQ.appendChild(descBox);
+
+            tr.appendChild(tdQ);
+
+            // Score Input (Hidden) + Toggles
+            const tdScore = document.createElement("td");
+            const input = document.createElement("input");
+            input.type = "number";
+            input.className = "score-input";
+            input.style.display = "none"; // Hide standard input
+            input.dataset.qid = q.id;
+            tdScore.appendChild(input);
+
+            // Toggles Container
+            const container = document.createElement("div");
+            container.className = "toggles-container";
+
+            ['1', '2', '3', '4', '5', '?'].forEach(val => {
+              const btn = document.createElement("div");
+              btn.className = "toggle-btn";
+              btn.textContent = val;
+              btn.dataset.val = val;
+
+              // Tooltip / Description Logic
+              const desc = q.levels[val] || (val === '?' ? "Je ne sais pas (Non évalué)" : "");
+
+              // Mouse events for description
+              btn.onmouseenter = () => {
+                descBox.textContent = `${val} : ${desc}`;
+                descBox.style.display = 'block';
+              };
+              btn.onmouseleave = () => {
+                // Keep visible if active? Or hide? 
+                // Better UX: Show the description of the SELECTED value if mouse leaves, or hide if nothing selected.
+                const selected = container.querySelector('.toggle-btn.active');
+                if (selected) {
+                  const selVal = selected.dataset.val;
+                  const selDesc = q.levels[selVal] || (selVal === '?' ? "Je ne sais pas" : "");
+                  descBox.textContent = `${selVal} : ${selDesc}`;
+                  descBox.style.display = 'block';
+                } else {
+                  descBox.style.display = 'none';
+                }
+              };
+
+              btn.onclick = () => {
+                // UI
+                container.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                // Input
+                input.value = val === '?' ? '' : val;
+
+                // Persistent Description
+                descBox.textContent = `${val} : ${desc}`;
+                descBox.style.display = 'block';
+
+                recalcAll();
+              };
+
+              container.appendChild(btn);
+            });
+
+            tdScore.appendChild(container);
+            tr.appendChild(tdScore);
+
+            // Comment
+            const tdComment = document.createElement("td");
+            const inputComment = document.createElement("input");
+            inputComment.type = "text";
+            inputComment.className = "comment-input";
+            tdComment.appendChild(inputComment);
+            tr.appendChild(tdComment);
+
+            // Importance REMOVED
+
+            tbody.appendChild(tr);
+          });
+
+          // Trigger first tab selection
+          if (DIMENSIONS.length > 0) {
+            switchDimension(DIMENSIONS[0].name);
+          }
+        }
+
+        function renderDimensionTabs() {
+          const container = document.getElementById("dimensionSubtabs");
+          container.innerHTML = "";
+
+          DIMENSIONS.forEach((d, index) => {
+            const btn = document.createElement("button");
+            btn.className = "subtab-btn";
+            // Add index+1 prefix for clarity
+            const label = currentLang === 'en' ? d.labelEn : d.label;
+            btn.textContent = `${index + 1}. ${label}`;
+            btn.onclick = () => switchDimension(d.name);
+            btn.dataset.dim = d.name;
+            container.appendChild(btn);
+          });
+        }
+
+        function switchDimension(dimName) {
+          // 1. Update Buttons
+          document.querySelectorAll("#dimensionSubtabs .subtab-btn").forEach(btn => {
+            if (btn.dataset.dim === dimName) btn.classList.add("active");
+            else btn.classList.remove("active");
+            // Scroll user to button if needed
+            if (btn.dataset.dim === dimName) {
+              btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+          });
+
+          // 2. Filter Rows
+          const rows = document.querySelectorAll("#questionsBody tr");
+          rows.forEach(row => {
+            if (row.dataset.dimension === dimName) {
+              row.style.display = "";
+            } else {
+              row.style.display = "none";
+            }
+          });
+
+          const currentIndex = DIMENSIONS.findIndex(d => d.name === dimName);
+          const isLast = currentIndex === DIMENSIONS.length - 1;
+
+          // 3. Update Prev Button State
+          const btnPrev = document.getElementById("btnPrevDim");
+          if (btnPrev) {
+            if (currentIndex === 0) {
+              btnPrev.style.display = 'none';
+            } else {
+              btnPrev.style.display = 'flex';
+            }
+          }
+
+          // 4. Update Next Button State
+          const btnNext = document.getElementById("btnNextDim");
+          if (btnNext) {
+            if (isLast) {
+              btnNext.innerHTML = `<span data-i18n="viewDashboard">${currentLang === 'fr' ? 'Voir Résultats' : 'View Results'}</span> <i data-lucide="layout-dashboard" style="width: 16px; height: 16px;"></i>`;
+              btnNext.onclick = () => document.querySelector('[data-tab="tab-dashboard"]').click();
+            } else {
+              btnNext.innerHTML = `<span data-i18n="nextBtn">${currentLang === 'fr' ? 'Suivant' : 'Next'}</span> <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>`;
+              btnNext.onclick = nextDimension;
+            }
+            // Refresh icons
+            if (window.lucide) lucide.createIcons();
+          }
+        }
+
+        function nextDimension() {
+          const activeBtn = document.querySelector("#dimensionSubtabs .subtab-btn.active");
+          if (!activeBtn) return;
+
+          const currentDim = activeBtn.dataset.dim;
+          const idx = DIMENSIONS.findIndex(d => d.name === currentDim);
+
+          if (idx >= 0 && idx < DIMENSIONS.length - 1) {
+            switchDimension(DIMENSIONS[idx + 1].name);
+            // Optional: Scroll to top of questions
+            document.querySelector('.table-container').scrollTop = 0;
+          } else {
+            // Determine if we should go to dashboard? Handled by button text change
+            document.querySelector('[data-tab="tab-dashboard"]').click();
+          }
+        }
+
+        function prevDimension() {
+          const activeBtn = document.querySelector("#dimensionSubtabs .subtab-btn.active");
+          if (!activeBtn) return;
+
+          const currentDim = activeBtn.dataset.dim;
+          const idx = DIMENSIONS.findIndex(d => d.name === currentDim);
+
+          if (idx > 0) {
+            switchDimension(DIMENSIONS[idx - 1].name);
+            document.querySelector('.table-container').scrollTop = 0;
+          }
+        }
+
+        // --- CHARTS ---
+        function updateChart() {
+          const { perDim } = computeScores();
+          const ctx = document.getElementById("barChart").getContext("2d");
+
+          const userScores = DIMENSIONS.map(d => perDim[d.name] !== null ? perDim[d.name] : 0);
+          const labels = DIMENSIONS.map(d => currentLang === 'en' ? d.labelEn : d.label);
+
+          // Benchmark Data
+          const benchDataObj = (window.BENCHMARKS && window.BENCHMARKS[currentDomain]) ? window.BENCHMARKS[currentDomain] : (window.BENCHMARKS ? window.BENCHMARKS["GLOBAL"] : null);
+          const benchScores = benchDataObj ? DIMENSIONS.map(d => benchDataObj[d.name] || 0) : [];
+
+          const datasets = [{
+            label: currentLang === 'fr' ? "Votre Score" : "Your Score",
+            data: userScores,
+            backgroundColor: "rgba(37, 99, 235, 0.25)",
+            borderColor: "rgba(37, 99, 235, 0.9)",
+            borderWidth: 2,
+            pointBackgroundColor: "rgba(37, 99, 235, 1)"
+          }];
+
+          if (benchScores.length > 0) {
+            datasets.push({
+              label: (currentLang === 'fr' ? "Moyenne " : "Average ") + (currentDomain !== "GLOBAL" ? currentDomain : ""),
+              data: benchScores,
+              backgroundColor: "rgba(148, 163, 184, 0.1)",
+              borderColor: "rgba(148, 163, 184, 0.6)",
+              borderWidth: 2,
+              borderDash: [5, 5],
+              pointBackgroundColor: "rgba(148, 163, 184, 0.8)",
+              pointRadius: 3
+            });
+          }
+
+          if (barChart) {
+            barChart.data.datasets = datasets;
+            barChart.data.labels = labels;
+            barChart.update();
+          } else {
+            barChart = new Chart(ctx, {
+              type: "radar",
+              data: { labels, datasets },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                layout: {
+                  padding: 10 /* Restored padding for labels */
+                },
+                scales: {
+                  r: {
+                    min: 0,
+                    max: 5,
+                    ticks: {
+                      stepSize: 1,
+                      backdropColor: 'transparent'
+                    },
+                    pointLabels: {
+                      font: { size: 11 } // Slightly bigger labels for readability
+                    }
+                  }
+                },
+                plugins: {
+                  legend: {
+                    display: true, // Show legend to explain the two datasets
+                    position: 'bottom',
+                    labels: { boxWidth: 10, font: { size: 10 } }
+                  }
+                }
+              }
+            });
+          }
+        }
+
+        function updatePositioningChart() {
+          const { perDim } = computeScores();
+
+          // X-Axis: Foundation (Architecture, Engineering, Governance, Culture)
+          const foundationDims = [
+            "DATA ARCHITECTURE & CLOUD",
+            "DATA ENGINEERING & INDUSTRIALIZATION",
+            "GOVERNANCE, QUALITY & SECURITY",
+            "CULTURE, SKILLS & ORGANIZATION"
+          ];
+
+          // Y-Axis: Innovation (Strategy, Analytics, ML, GenAI)
+          const innovationDims = [
+            "PURPOSE, VISION & STRATEGY",
+            "ADVANCED ANALYTICS & BI",
+            "MACHINE LEARNING & MLOPS",
+            "GENERATIVE AI (GenAI)"
+          ];
+
+          const calcAvg = (dims, sourceObj) => {
+            let sum = 0, count = 0;
+            dims.forEach(name => {
+              const s = sourceObj[name];
+              if (s !== null && s !== undefined) { sum += s; count++; }
+            });
+            return count > 0 ? sum / count : 0;
+          };
+
+          const userX = calcAvg(foundationDims, perDim);
+          const userY = calcAvg(innovationDims, perDim);
+
+          // Benchmark Position
+          let benchX = 2.5, benchY = 2.5;
+          if (window.BENCHMARKS) {
+            const bObj = window.BENCHMARKS[currentDomain] || window.BENCHMARKS["GLOBAL"];
+            if (bObj) {
+              benchX = calcAvg(foundationDims, bObj);
+              benchY = calcAvg(innovationDims, bObj);
+            }
+          }
+
+          // Calculate Competitor Positions derived from Benchmark
+          // Top Performer ~ +25% (capped at 5), Late Adopter ~ -25% (floor at 1)
+          const topX = Math.min(5, benchX * 1.25);
+          const topY = Math.min(5, benchY * 1.25);
+
+          const lowX = Math.max(1, benchX * 0.75);
+          const lowY = Math.max(1, benchY * 0.75);
+
+          // Update Industry Label in Benchmark Title
+          const indLabel = document.getElementById("benchmarkIndustryLabel");
+          if (indLabel) {
+            const fullLabel = typeof getBenchmarkLabel === 'function' ? getBenchmarkLabel(currentDomain, currentSize) : currentDomain;
+            indLabel.textContent = `(${fullLabel})`;
+          }
+
+          const ctx = document.getElementById("posChart");
+          if (!ctx) return;
+
+          // Fetch Examples
+          const examples = getCompanyExamples(currentDomain, currentSize);
+
+          const data = {
+            datasets: [
+              {
+                label: currentLang === 'fr' ? "Vous" : "You",
+                data: [{ x: userX, y: userY }],
+                backgroundColor: "#2563eb", // Blue
+                borderColor: "#1e40af",
+                pointRadius: 10,
+                pointHoverRadius: 12,
+                pointStyle: 'circle'
+              },
+              {
+                label: (currentLang === 'fr' ? "Moyenne " : "Average ") + currentDomain,
+                data: [{ x: benchX, y: benchY }],
+                backgroundColor: "#cbd5e1", // Grey-300
+                borderColor: "#64748b",
+                pointRadius: 8,
+                pointStyle: 'rectRot', // Diamond
+                pointBorderWidth: 2
+              },
+              {
+                label: (currentLang === 'fr' ? "Leaders " : "Leaders "),
+                data: [{ x: topX, y: topY }],
+                backgroundColor: "#10b981", // Emerald-500
+                borderColor: "#047857",
+                pointRadius: 6,
+                pointStyle: 'triangle',
+                pointBorderWidth: 2
+              },
+              {
+                label: (currentLang === 'fr' ? "Observateurs " : "Observers "),
+                data: [{ x: lowX, y: lowY }],
+                backgroundColor: "#f59e0b", // Amber-500
+                borderColor: "#b45309",
+                pointRadius: 6,
+                pointStyle: 'crossRot',
+                pointBorderWidth: 2
+              }
+            ]
+          };
+
+          // Define Quadrants Plugin
+          const quadrantsPlugin = {
+            id: 'quadrants',
+            beforeDraw(chart, args, options) {
+              const { ctx, chartArea, scales } = chart;
+              if (!chartArea || !scales || !scales.x || !scales.y) return;
+
+              const { left, top, right, bottom } = chartArea;
+              const { x, y } = scales;
+              const midX = x.getPixelForValue(2.5);
+              const midY = y.getPixelForValue(2.5);
+
+              // Colors
+              const c_starter = 'rgba(241, 245, 249, 0.5)'; // Slate-100 (Bottom-Left)
+              const c_tech = 'rgba(254, 243, 199, 0.5)';    // Amber-100 (Bottom-Right)
+              const c_vision = 'rgba(224, 242, 254, 0.5)';  // Sky-100 (Top-Left)
+              const c_leader = 'rgba(220, 252, 231, 0.5)';  // Green-100 (Top-Right)
+
+              ctx.save();
+
+              // Bottom-Left (Starter)
+              ctx.fillStyle = c_starter;
+              ctx.fillRect(left, midY, midX - left, bottom - midY);
+
+              // Bottom-Right (Technician)
+              ctx.fillStyle = c_tech;
+              ctx.fillRect(midX, midY, right - midX, bottom - midY);
+
+              // Top-Left (Visionary)
+              ctx.fillStyle = c_vision;
+              ctx.fillRect(left, top, midX - left, midY - top);
+
+              // Top-Right (Leader)
+              ctx.fillStyle = c_leader;
+              ctx.fillRect(midX, top, right - midX, midY - top);
+
+              // Labels
+              ctx.font = 'bold 12px system-ui';
+              ctx.fillStyle = '#64748b';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+
+              // Draw Labels in corners
+              ctx.fillText("VISIONARY", (left + midX) / 2, (top + 20));
+              ctx.fillText("LEADER", (midX + right) / 2, (top + 20));
+              ctx.fillText("STARTER", (left + midX) / 2, (bottom - 20));
+              ctx.fillText("TECHNICIAN", (midX + right) / 2, (bottom - 20));
+
+              ctx.restore();
+            }
+          };
+
+          if (scatterChart) {
+            scatterChart.data = data;
+            scatterChart.update();
+          } else {
+            scatterChart = new Chart(ctx, {
+              type: 'scatter',
+              data: data,
+              plugins: [quadrantsPlugin],
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                layout: {
+                  padding: 10
+                },
+                scales: {
+                  x: {
+                    type: 'linear', position: 'bottom', min: 0, max: 5,
+                    title: { display: true, text: currentLang === 'fr' ? 'Fondations Techniques (Cloud, Eng, Gov)' : 'Tech Foundations' },
+                    grid: { color: '#e2e8f0' }
+                  },
+                  y: {
+                    type: 'linear', min: 0, max: 5,
+                    title: { display: true, text: currentLang === 'fr' ? 'Impact Business (Stratégie, AI, Culture)' : 'Business Impact' },
+                    grid: { color: '#e2e8f0' }
+                  }
+                },
+                plugins: {
+                  legend: { display: true, position: 'bottom' },
+                  tooltip: {
+                    callbacks: {
+                      label: function (ctx) {
+                        return ctx.dataset.label + `: (${ctx.parsed.x.toFixed(1)}, ${ctx.parsed.y.toFixed(1)})`;
+                      }
+                    }
+                  }
+                }
+              }
+            });
+          }
+        }
+
+        // --- CORE FUNCTIONS ---
+        function computeScores() {
+          const rows = Array.from(document.querySelectorAll("#questionsBody tr"));
+          const perDim = {};
+          DIMENSIONS.forEach(d => { perDim[d.name] = { sumWeighted: 0, sumWeights: 0 }; });
+          let globalWeighted = 0;
+          let globalWeights = 0;
+
+          // Get Profile if needed (not implemented in UI explicitly yet, default to 'default')
+          // const profile = document.getElementById('profile')?.value || 'default';
+          // Since profile is in step1, we might have it in URL or memory. 
+          // Let's assume equal weights for now or standard weights.
+          // QUESTIONS defined weights.
+
+          // URL params might have profile
+          const params = new URLSearchParams(window.location.search);
+          const profile = params.get('profile') || 'default';
+
+          rows.forEach(row => {
+            const input = row.querySelector(".score-input");
+            const qId = input?.dataset.qid;
+            // Find question in QUESTIONS to get dimension
+            const qData = QUESTIONS.find(q => q.id === qId);
+
+            if (!input || !qData) return;
+
+            const raw = (input.value || "").replace(",", ".");
+
+            // "Idk" handling: value is empty string (from toggle logic)
+            if (raw === "") return; // Skip this question
+
+            const score = parseFloat(raw);
+
+            // Weight logic
+            // Check if weight exists for profile, else default
+            let weight = qData.weights[profile] || qData.weights['default'] || 1;
+
+            if (!isNaN(score) && score > 0) {
+              if (perDim[qData.dimension]) {
+                perDim[qData.dimension].sumWeighted += score * weight;
+                perDim[qData.dimension].sumWeights += weight;
+              }
+              globalWeighted += score * weight;
+              globalWeights += weight;
+            }
+          });
+
+          const results = {};
+          DIMENSIONS.forEach(d => {
+            const obj = perDim[d.name];
+            results[d.name] = obj && obj.sumWeights > 0 ? obj.sumWeighted / obj.sumWeights : null;
+          });
+          const global = globalWeights > 0 ? globalWeighted / globalWeights : null;
+          return { perDim: results, global };
+        }
+
+        function levelFromScore(score) {
+          // Simplified level lookup
+          const t = TRANSLATIONS[currentLang];
+          if (score === null || isNaN(score)) return { label: t.notEvaluated, cls: "mid" };
+          if (score < 2) return { label: t.levelEmerging, cls: "low" };
+          if (score < 3) return { label: t.levelDeveloping, cls: "low" };
+          if (score < 3.5) return { label: t.levelIntermediate, cls: "mid" };
+          if (score < 4.3) return { label: t.levelMature, cls: "high" };
+          return { label: t.levelAdvanced, cls: "high" };
+        }
+
+        function updateScoreboard() {
+          const { perDim, global } = computeScores();
+          const tbody = document.getElementById("scoreboardBody");
+          tbody.innerHTML = "";
+
+          DIMENSIONS.forEach(d => {
+            const score = perDim[d.name];
+            const tr = document.createElement("tr");
+
+            // Dim Name
+            const tdDim = document.createElement("td");
+            tdDim.textContent = currentLang === 'en' ? d.labelEn : d.label;
+            tr.appendChild(tdDim);
+
+            // Score
+            const tdScore = document.createElement("td");
+            tdScore.className = "score-value";
+            tdScore.textContent = score !== null ? score.toFixed(1).replace(".", ",") : "–";
+            tr.appendChild(tdScore);
+
+            // Profile (Bar)
+            const tdBar = document.createElement("td");
+            tdBar.className = "score-bar-cell";
+            const wrapper = document.createElement("div");
+            wrapper.className = "score-bar-wrapper";
+            const fill = document.createElement("div");
+            fill.className = "score-bar-fill";
+            fill.style.width = (score ? (score / 5) * 100 : 0) + "%";
+            // Color logic
+            if (score < 2.5) fill.style.background = "#f87171";
+            else if (score < 3.5) fill.style.background = "#fbbf24";
+            else fill.style.background = "#22c55e";
+
+            wrapper.appendChild(fill);
+            tdBar.appendChild(wrapper);
+            tr.appendChild(tdBar);
+
+            // Level
+            const tdLevel = document.createElement("td");
+            const level = levelFromScore(score);
+            const tag = document.createElement("span");
+            tag.className = "tag-level " + level.cls;
+            tag.textContent = level.label;
+            tdLevel.appendChild(tag);
+            tr.appendChild(tdLevel);
+
+            tbody.appendChild(tr);
+          });
+
+          // Global
+          document.getElementById("globalScore").textContent = global ? global.toFixed(1) : "-";
+          document.getElementById("globalLevel").textContent = levelFromScore(global).label;
+        }
+
+        function recalcAll() {
+          updateScoreboard();
+          updateChart();
+          updatePositioningChart();
+          updateRecommendations();
+
+          // Update completion status
+          updateDimensionCompletion();
+        }
+
+        function updateDimensionCompletion() {
+          DIMENSIONS.forEach(d => {
+            const dimName = d.name;
+            const dimRows = document.querySelectorAll(`#questionsBody tr[data-dimension="${dimName}"]`);
+            let answeredCount = 0;
+            let totalCount = 0;
+
+            dimRows.forEach(row => {
+              totalCount++;
+              const input = row.querySelector('.score-input');
+              if (input && input.value !== "") {
+                answeredCount++;
+              }
+            });
+
+            const btn = document.querySelector(`.subtab-btn[data-dim="${dimName}"]`);
+            if (btn) {
+              if (totalCount > 0 && answeredCount === totalCount) {
+                btn.classList.add('completed');
+              } else {
+                btn.classList.remove('completed');
+              }
+            }
+          });
+        }
+
+        function updateRecommendations() {
+          const { perDim } = computeScores();
+
+          // Generate Recommendations based on lowest scores
+          const sortedDims = DIMENSIONS
+            .map(d => ({ ...d, score: perDim[d.name] || 0 }))
+            .sort((a, b) => a.score - b.score);
+
+          const bottomDims = sortedDims; // Show ALL dimensions sorted by lowest score
+
+          let recHTML = `
+                <div class="recommendations-greeting">
+                    <strong>Analyse Complète :</strong> Voici les axes prioritaires pour accélérer votre maturité data.
+                </div>
+                <div class="recommendations-list">
+            `;
+
+          bottomDims.forEach(d => {
+            let text = "";
+            const n = d.name;
+
+            if (n === "PURPOSE, VISION & STRATEGY") {
+              text = "Formalisez votre vision Data & IA et alignez-la avec les objectifs business. Nommez un sponsor exécutif fort.";
+            } else if (n === "DATA ARCHITECTURE & CLOUD") {
+              text = "Modernisez votre architecture vers un modèle Cloud-Native (Lakehouse) pour gagner en scalabilité et flexibilité.";
+            } else if (n === "DATA ENGINEERING & INDUSTRIALIZATION") {
+              text = "Automatisez vos pipelines (CI/CD, Airflow) et mettez en place une observabilité des données robuste.";
+            } else if (n === "GOVERNANCE, QUALITY & SECURITY") {
+              text = "Mettez en place une gouvernance pragmatique : catalogue de données, qualité automatisée et sécurité by design.";
+            } else if (n === "ADVANCED ANALYTICS & BI") {
+              text = "Passez du reporting statique à la BI self-service et à l'analytique augmentée pour accélérer la prise de décision.";
+            } else if (n === "MACHINE LEARNING & MLOPS") {
+              text = "Industrialisez vos modèles IA (MLOps) et créez un Feature Store pour réduire le Time-to-Market.";
+            } else if (n === "GENERATIVE AI (GenAI)") {
+              text = "Accélérez l'adoption de la GenAI avec des cas d'usage sécurisés (RAG) et une formation massive des équipes.";
+            } else if (n === "CULTURE, SKILLS & ORGANIZATION") {
+              text = "Investissez dans la Data Literacy et l'acculturation. Lancez des formations ciblées et des communautés de pratique.";
+            } else {
+              text = "Renforcez vos capacités sur cet axe par des investissements ciblés et une feuille de route claire.";
+            }
+
+            recHTML += `
+                    <div class="recommendation-item">
+                        <strong>${d.label} (${d.score.toFixed(1)}/5) :</strong> ${text}
+                    </div>
+                `;
+          });
+
+          recHTML += `</div>`;
+
+
+          // CTA Section removed from here (now in Modal/Bottom Banner)
+
+          const container = document.getElementById("recommendationsContent"); // Correct ID
+          if (container) {
+            container.innerHTML = recHTML;
+            // Re-run icons for newly injected HTML
+            if (window.lucide) lucide.createIcons();
+          }
+        }
+
+        function recalcAll() {
+          updateScoreboard();
+          updateChart();
+          updatePositioningChart();
+          updateRecommendations();
+        }
+
+        // --- TRANSLATION HELPER ---
+        function setLanguage(lang) {
+          currentLang = lang;
+          const t = TRANSLATIONS[lang];
+          document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.dataset.i18n;
+            if (t[key]) el.innerHTML = t[key]; // innerHTML to support <strong>
+          });
+          recalcAll();
+        }
+
+        // --- INIT ---
+        document.addEventListener("DOMContentLoaded", () => {
+          // Initialize Icons
+          lucide.createIcons();
+
+          // 1. Render Questions
+          renderQuestions();
+
+          // 2. Read URL Params
+          const params = new URLSearchParams(window.location.search);
+          const company = params.get('company');
+          const industry = params.get('industry');
+
+          if (company) {
+            document.getElementById('companyName').value = company;
+            document.getElementById('companyNameDisplay').textContent = company;
+            if (document.getElementById('greetingNameDisplay')) document.getElementById('greetingNameDisplay').textContent = company;
+          }
+
+          if (industry && window.BENCHMARKS && window.BENCHMARKS[industry]) {
+            currentDomain = industry;
+            console.log("Benchmarks loaded for:", industry);
+          } else {
+            console.log("Using Global Benchmarks");
+          }
+
+          // 3. Listeners
+          document.querySelectorAll(".tab-button").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const target = btn.dataset.tab;
+              document.querySelectorAll(".tab-button").forEach(b => b.classList.remove("active"));
+              document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+              btn.classList.add("active");
+              document.getElementById(target).classList.add("active");
+            });
+          });
+
+          // 4. Initial Calc
+          recalcAll();
+        });
+
+        // --- EXCEL IMPORT (Keep existing logic if needed, referencing initToggles if it overwrites DOM) ---
+        // For brevity, relying on user manual entry or existing import logic being compatible if it targets .score-input
+      </script>
+</body>
+
+</html>

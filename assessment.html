@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data & AI Readiness Assessment | BayBridgeDigital</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        (function () {
+            emailjs.init({ publicKey: "3Pyyi-OrPR87kntAd" });
+        })();
+    </script>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --accent: #06b6d4;
+            --dark: #0f172a;
+            --dark-soft: #1e293b;
+            --text: #334155;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --gradient-primary: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+            --gradient-dark: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--dark);
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background Animation */
+        .bg-gradient {
+            position: fixed;
+            inset: 0;
+            background: url('hero-bg.png') center center / cover no-repeat;
+            z-index: -2;
+        }
+
+        .bg-gradient::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.3) 0%, rgba(15, 23, 42, 0.8) 100%);
+        }
+
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(37, 99, 235, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(37, 99, 235, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: -1;
+        }
+
+        .bg-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            z-index: -1;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        .bg-glow-2 {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, transparent 70%);
+            bottom: -150px;
+            left: -150px;
+            z-index: -1;
+            animation: pulse 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 32px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .lang-toggle-nav {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn-nav {
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: var(--text-light);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lang-btn-nav.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 40px 80px;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 60px;
+                text-align: center;
+            }
+        }
+
+        .hero-content {
+            animation: fadeInRight 0.8s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content h1 span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: var(--text-light);
+            margin-bottom: 32px;
+            max-width: 500px;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        @media (max-width: 900px) {
+            .hero-content p {
+                margin: 0 auto 32px;
+            }
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        @media (max-width: 900px) {
+            .hero-badges {
+                justify-content: center;
+            }
+        }
+
+        .badge {
+            padding: 10px 18px;
+            background: rgba(37, 99, 235, 0.1);
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            border-radius: 100px;
+            font-size: 13px;
+            color: #60a5fa;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .badge:hover {
+            background: rgba(37, 99, 235, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .badge i {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 48px;
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out 0.3s backwards;
+        }
+
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .form-card h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .form-card h2 i {
+            color: var(--accent);
+        }
+
+        .form-card .subtitle {
+            color: var(--text-light);
+            font-size: 15px;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+        }
+
+        .form-group label i {
+            width: 16px;
+            height: 16px;
+            color: var(--text-light);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .form-group input::placeholder {
+            color: #64748b;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(37, 99, 235, 0.05);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px 32px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.3);
+        }
+
+        .submit-btn i {
+            width: 20px;
+            height: 20px;
+        }
+
+        .form-note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .form-note i {
+            width: 14px;
+            height: 14px;
+            color: #22c55e;
+        }
+
+        .form-note a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 40px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .section-header h2 {
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 32px;
+            transition: all 0.3s;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .feature-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .feature-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .feature-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .feature-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(37, 99, 235, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .feature-icon i {
+            width: 28px;
+            height: 28px;
+            color: white;
+        }
+
+        .feature-card:nth-child(2) .feature-icon {
+            animation-delay: 0.5s;
+        }
+
+        .feature-card:nth-child(3) .feature-icon {
+            animation-delay: 1s;
+        }
+
+        .feature-card:nth-child(4) .feature-icon {
+            animation-delay: 1.5s;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        footer p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        /* Fix for Windows Select Options */
+        select option {
+            background-color: var(--dark-soft);
+            color: var(--white);
+            padding: 10px;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 16px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 100px 20px 60px;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+
+            .form-card {
+                padding: 32px 24px;
+            }
+
+            .features {
+                padding: 60px 20px;
+            }
+
+            .section-header h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <div class="bg-glow-2"></div>
+
+    <nav>
+        <div class="logo">
+            <img src="logo_white.png" alt="BayBridgeDigital">
+            BayBridgeDigital
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" data-i18n="navAbout">À propos</a></li>
+            <li><a href="#features" data-i18n="navServices">Services</a></li>
+            <li><a href="#form" data-i18n="navContact">Contact</a></li>
+        </ul>
+        <div class="lang-toggle-nav">
+            <button class="lang-btn-nav active" onclick="setLang('fr')">FR</button>
+            <button class="lang-btn-nav" onclick="setLang('en')">EN</button>
+        </div>
+    </nav>
+
+    <section class="hero" id="form">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 data-i18n="heroTitle">Évaluez votre maturité <span>Data & IA</span></h1>
+                <p data-i18n="heroSubtitle">
+                    Découvrez où vous en êtes dans votre transformation data et recevez des recommandations
+                    personnalisées pour accélérer votre stratégie Data & IA.
+                </p>
+                <div class="hero-badges">
+                    <span class="badge">
+                        <i data-lucide="bar-chart-3"></i>
+                        <span data-i18n="badge1">8 Dimensions évaluées</span>
+                    </span>
+                    <span class="badge">
+                        <i data-lucide="target"></i>
+                        <span data-i18n="badge2">64 Questions expertes</span>
+                    </span>
+                    <span class="badge">
+                        <i data-lucide="trending-up"></i>
+                        <span data-i18n="badge3">Score personnalisé</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <h2>
+                    <i data-lucide="clipboard-check"></i>
+                    <span id="formTitle" data-i18n="formTitle">Accéder à l'évaluation</span>
+                </h2>
+                <p class="subtitle" id="formSubtitle" data-i18n="formSubtitle">Remplissez le formulaire pour commencer
+                    votre diagnostic gratuit</p>
+
+                <form id="leadForm">
+                    <!-- STEP 1: Identification -->
+                    <div id="step1" class="form-step">
+                        <div class="form-group">
+                            <label for="company">
+                                <i data-lucide="building-2"></i>
+                                <span data-i18n="labelCompany">Nom de l'entreprise *</span>
+                            </label>
+                            <input type="text" id="company" name="company" placeholder="Ex: BayBridgeDigital" required
+                                data-i18n-placeholder="placeholderCompany">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">
+                                <i data-lucide="mail"></i>
+                                <span data-i18n="labelEmail">Email professionnel *</span>
+                            </label>
+                            <input type="email" id="email" name="email" placeholder="vous@entreprise.com" required
+                                data-i18n-placeholder="placeholderEmail">
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label for="lastName">
+                                    <i data-lucide="user"></i>
+                                    <span data-i18n="labelLastName">Nom *</span>
+                                </label>
+                                <input type="text" id="lastName" name="lastName" placeholder="Nom" required
+                                    data-i18n-placeholder="placeholderLastName">
+                            </div>
+                            <div class="form-group">
+                                <label for="firstName">
+                                    <i data-lucide="user"></i>
+                                    <span data-i18n="labelFirstName">Prénom *</span>
+                                </label>
+                                <input type="text" id="firstName" name="firstName" placeholder="Prénom" required
+                                    data-i18n-placeholder="placeholderFirstName">
+                            </div>
+                        </div>
+                        <button type="button" class="submit-btn" onclick="nextStep()">
+                            <span data-i18n="nextBtn">Suivant</span>
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- STEP 2: Qualification -->
+                    <div id="step2" class="form-step" style="display: none; animation: fadeInUp 0.5s ease-out;">
+                        <div class="form-group">
+                            <label for="industry">
+                                <i data-lucide="factory"></i>
+                                <span data-i18n="labelIndustry">Secteur d'activité *</span>
+                            </label>
+                            <select id="industry" name="industry" required
+                                style="width: 100%; padding: 16px 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; color: white; font-size: 16px;">
+                                <option value="" disabled selected data-i18n="selectIndustry">Choisir un secteur...
+                                </option>
+                                <option value="FSI">FSI (Financial Services)</option>
+                                <option value="CG">CG (Consumer Goods)</option>
+                                <option value="RETAIL">Retail</option>
+                                <option value="HLS">HLS (Health & Life Sciences)</option>
+                                <option value="MANUFACTURING">Manufacturing</option>
+                                <option value="AUTOMOTIVE">Automotive</option>
+                                <option value="ENERGY">Energy & Utilities</option>
+                                <option value="TELCO">Telecommunications</option>
+                                <option value="MEDIA">Media & Entertainment</option>
+                                <option value="PUBLIC">Public Sector</option>
+                                <option value="TECH">Technology</option>
+                                <option value="TRAVEL">Travel & Hospitality</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="size">
+                                <i data-lucide="users"></i>
+                                <span data-i18n="labelSize">Taille de l'entreprise *</span>
+                            </label>
+                            <select id="size" name="size" required
+                                style="width: 100%; padding: 16px 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; color: white; font-size: 16px;">
+                                <option value="" disabled selected data-i18n="selectSize">Choisir une taille...</option>
+                                <option value="PME">PME (&lt; 250 employés)</option>
+                                <option value="ETI">ETI (250 - 5000 employés)</option>
+                                <option value="GE">GE (&gt; 5000 employés)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profile">
+                                <i data-lucide="briefcase"></i>
+                                <span data-i18n="labelProfile">Votre Profil *</span>
+                            </label>
+                            <select id="profile" name="profile" required
+                                style="width: 100%; padding: 16px 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; color: white; font-size: 16px;">
+                                <option value="" disabled selected data-i18n="selectProfile">Choisir un profil...
+                                </option>
+                                <option value="CEO">CEO / DG</option>
+                                <option value="CDO">CDO / Data Leader</option>
+                                <option value="CIO">CIO / DSI</option>
+                                <option value="CMO">CMO / Marketing</option>
+                                <option value="C-LEVEL">Autre C-Level</option>
+                                <option value="MANAGER">Manager / Lead</option>
+                                <option value="OTHER">Autre</option>
+                            </select>
+                        </div>
+
+                        <div style="margin-bottom: 24px; display: flex; justify-content: center;">
+                            <div class="g-recaptcha" data-sitekey="6Ld5J1gsAAAAAO6rgAYs7IK1YdBgAIuNA227WO76"></div>
+                        </div>
+
+                        <div style="display: flex; gap: 12px; margin-top: 24px;">
+                            <button type="button" class="submit-btn"
+                                style="background: rgba(255,255,255,0.1); width: auto; flex: 1;" onclick="prevStep()">
+                                <i data-lucide="arrow-left" style="margin-right: 8px;"></i>
+                                <span data-i18n="backBtn">Retour</span>
+                            </button>
+                            <button type="submit" class="submit-btn" style="flex: 2;">
+                                <span data-i18n="submitBtn">Démarrer l'évaluation</span>
+                                <i data-lucide="arrow-right"></i>
+                            </button>
+                        </div>
+
+                    </div>
+
+                </form>
+                <p class="form-note">
+                    <i data-lucide="shield-check"></i>
+                    <span data-i18n="formNote">Vos données sont sécurisées et ne seront pas partagées.</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="features-container">
+            <div class="section-header">
+                <h2 data-i18n="featuresTitle">Pourquoi faire ce diagnostic ?</h2>
+                <p data-i18n="featuresSubtitle">Comprenez votre position et identifiez les opportunités pour transformer
+                    votre organisation avec la Data & l'IA.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="radar"></i>
+                    </div>
+                    <h3 data-i18n="feature1Title">Vision 360°</h3>
+                    <p data-i18n="feature1Desc">Évaluation complète couvrant 8 dimensions clés : Stratégie,
+                        Architecture, Data Engineering, Qualité, Analytics, ML, IA Générative et Organisation.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="lightbulb"></i>
+                    </div>
+                    <h3 data-i18n="feature2Title">Recommandations ciblées</h3>
+                    <p data-i18n="feature2Desc">Recevez des conseils personnalisés basés sur votre niveau de maturité
+                        pour chaque dimension analysée.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="bar-chart-2"></i>
+                    </div>
+                    <h3 data-i18n="feature3Title">Benchmark sectoriel</h3>
+                    <p data-i18n="feature3Desc">Comparez votre maturité avec les meilleures pratiques du marché et
+                        identifiez vos axes de différenciation.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="rocket"></i>
+                    </div>
+                    <h3 data-i18n="feature4Title">Plan d'action</h3>
+                    <p data-i18n="feature4Desc">Obtenez une feuille de route priorisée pour accélérer votre
+                        transformation Data & IA.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p data-i18n="footer">© 2026 BayBridgeDigital. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        const LANG = {
+            fr: {
+                navAbout: "À propos",
+                navServices: "Services",
+                navContact: "Contact",
+                heroTitle: "Évaluez votre maturité Data & IA",
+                heroSubtitle: "Découvrez où vous en êtes dans votre transformation data et recevez des recommandations personnalisées pour accélérer votre stratégie Data & IA.",
+                badge1: "8 Dimensions évaluées",
+                badge2: "64 Questions expertes",
+                badge3: "Score personnalisé",
+                formTitle: "Accéder à l'évaluation",
+                formSubtitle: "Remplissez le formulaire pour commencer votre diagnostic gratuit",
+                labelCompany: "Nom de l'entreprise *",
+                labelEmail: "Email professionnel *",
+                labelFirstName: "Prénom *",
+                labelLastName: "Nom *",
+                placeholderCompany: "Ex: BayBridgeDigital",
+                placeholderEmail: "vous@entreprise.com",
+                placeholderFirstName: "Prénom",
+                placeholderLastName: "Nom",
+                nextBtn: "Suivant",
+                backBtn: "Retour",
+                submitBtn: "Démarrer l'évaluation",
+                formNote: "Vos données sont sécurisées et ne seront pas partagées.",
+                featuresTitle: "Pourquoi faire ce diagnostic ?",
+                featuresSubtitle: "Comprenez votre position et identifiez les opportunités pour transformer votre organisation avec la Data & l'IA.",
+                feature1Title: "Vision 360°",
+                feature1Desc: "Évaluation complète couvrant 8 dimensions clés : Stratégie, Architecture, Data Engineering, Qualité, Analytics, ML, IA Générative et Organisation.",
+                feature2Title: "Recommandations ciblées",
+                feature2Desc: "Recevez des conseils personnalisés basés sur votre niveau de maturité pour chaque dimension analysée.",
+                feature3Title: "Benchmark sectoriel",
+                feature3Desc: "Comparez votre maturité avec les meilleures pratiques du marché et identifiez vos axes de différenciation.",
+                feature4Title: "Plan d'action",
+                feature4Desc: "Obtenez une feuille de route priorisée pour accélérer votre transformation Data & IA.",
+                footer: "© 2026 BayBridgeDigital. Tous droits réservés.",
+                labelIndustry: "Secteur d'activité *",
+                selectIndustry: "Choisir un secteur...",
+                labelSize: "Taille de l'entreprise *",
+                selectSize: "Choisir une taille...",
+                labelProfile: "Votre Profil *",
+                selectProfile: "Choisir un profil..."
+            },
+            en: {
+                navAbout: "About",
+                navServices: "Services",
+                navContact: "Contact",
+                heroTitle: "Assess your Data & AI Maturity",
+                heroSubtitle: "Discover where you stand in your data transformation and receive personalized recommendations to accelerate your Data & AI strategy.",
+                badge1: "8 Dimensions Assessed",
+                badge2: "64 Expert Questions",
+                badge3: "Personalized Score",
+                formTitle: "Access the Assessment",
+                formSubtitle: "Fill out the form to start your free diagnostic",
+                labelCompany: "Company Name *",
+                labelEmail: "Professional Email *",
+                labelFirstName: "First Name *",
+                labelLastName: "Last Name *",
+                placeholderCompany: "Ex: BayBridgeDigital",
+                placeholderEmail: "you@company.com",
+                placeholderFirstName: "First Name",
+                placeholderLastName: "Last Name",
+                nextBtn: "Next",
+                backBtn: "Back",
+                submitBtn: "Start Assessment",
+                formNote: "Your data is secure and will not be shared.",
+                featuresTitle: "Why Take This Assessment?",
+                featuresSubtitle: "Understand your position and identify opportunities to transform your organization with Data & AI.",
+                feature1Title: "360° Vision",
+                feature1Desc: "Comprehensive evaluation covering 8 key dimensions: Strategy, Architecture, Data Engineering, Quality, Analytics, ML, Generative AI, and Organization.",
+                feature2Title: "Targeted Recommendations",
+                feature2Desc: "Receive personalized advice based on your maturity level for each dimension analyzed.",
+                feature3Title: "Industry Benchmark",
+                feature3Desc: "Compare your maturity with market best practices and identify your areas of differentiation.",
+                feature4Title: "Action Plan",
+                feature4Desc: "Get a prioritized roadmap to accelerate your Data & AI transformation.",
+                footer: "© 2026 BayBridgeDigital. All rights reserved.",
+                labelIndustry: "Industry *",
+                selectIndustry: "Select Industry...",
+                labelSize: "Company Size *",
+                selectSize: "Select Size...",
+                labelProfile: "Your Profile *",
+                selectProfile: "Select Profile..."
+            }
+        };
+
+        window.currentLang = 'fr';
+
+        function setLang(lang) {
+            window.currentLang = lang;
+            const t = LANG[lang];
+
+            // Update buttons
+            document.querySelectorAll('.lang-btn-nav').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase() === lang) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Update text
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) {
+                    if (key === 'heroTitle') {
+                        el.innerHTML = lang === 'fr'
+                            ? 'Évaluez votre maturité <span>Data & IA</span>'
+                            : 'Assess your <span>Data & AI</span> Maturity';
+                    } else {
+                        el.textContent = t[key];
+                    }
+                }
+            });
+
+            // Update placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (t[key]) el.placeholder = t[key];
+            });
+        }
+
+        function nextStep() {
+            // Validate Step 1
+            const company = document.getElementById('company').value;
+            const email = document.getElementById('email').value;
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+
+            if (!company || !email || !firstName || !lastName) {
+                alert(window.currentLang === 'fr' ? "Veuillez remplir tous les champs obligatoires." : "Please fill in all required fields.");
+                return;
+            }
+
+            document.getElementById('step1').style.display = 'none';
+            document.getElementById('step2').style.display = 'block';
+        }
+
+        function prevStep() {
+            document.getElementById('step2').style.display = 'none';
+            document.getElementById('step1').style.display = 'block';
+        }
+
+        // Make handleSubmit globally available
+        window.handleSubmit = async function (e) {
+            e.preventDefault();
+
+            // Verify Captcha
+            const captchaResponse = grecaptcha.getResponse();
+            if (captchaResponse.length === 0) {
+                alert(window.currentLang === 'fr' ? "Veuillez cocher la case 'Je ne suis pas un robot'." : "Please check the 'I am not a robot' box.");
+                return;
+            }
+
+            // Get all values
+            const company = document.getElementById('company').value;
+            const email = document.getElementById('email').value;
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const industry = document.getElementById('industry').value;
+            const size = document.getElementById('size').value;
+            const profile = document.getElementById('profile').value;
+            const name = `${firstName} ${lastName}`;
+
+            const leadData = {
+                company,
+                email,
+                name,
+                industry,
+                size,
+                profile,
+                timestamp: new Date().toISOString(),
+                language: window.currentLang || 'fr'
+            };
+
+            // Store in localStorage as backup
+            localStorage.setItem('leadData', JSON.stringify(leadData));
+
+            // Save to Firebase Firestore
+            try {
+                // Check if db is initialized (from the module script below)
+                if (window.db && window.firestoreAddDoc && window.firestoreCollection) {
+                    await window.firestoreAddDoc(window.firestoreCollection(window.db, "leads"), leadData);
+                    console.log("✅ Lead saved to Firebase!");
+                } else {
+                    console.warn("Firebase not ready yet, relying on URL transmission");
+                }
+            } catch (error) {
+                console.error("Firebase error:", error);
+            }
+
+            // Redirect to assessment with all params
+            const params = new URLSearchParams({
+                company: company,
+                industry: industry,
+                size: size,
+                profile: profile
+            });
+
+            window.location.href = 'data-maturity.html?' + params.toString();
+        }
+
+        // Attach submit handler explicitly since inline onsubmit can be tricky with modules
+        document.getElementById('leadForm').addEventListener('submit', window.handleSubmit);
+
+    </script>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getFirestore, collection, addDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCpGf6Jw1FsK3uS9Hcpjg2e29gk4YxcNQ8",
+            authDomain: "datamaturity-bbd.firebaseapp.com",
+            projectId: "datamaturity-bbd",
+            storageBucket: "datamaturity-bbd.firebasestorage.app",
+            messagingSenderId: "909771511748",
+            appId: "1:909771511748:web:4aab4ebb928afcbffd3691"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Make db available globally for the form handler
+        window.db = db;
+        window.firestoreAddDoc = addDoc;
+        window.firestoreCollection = collection;
+    </script>
+</body>
+
+</html>

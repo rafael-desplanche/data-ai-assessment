@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Questionnaire de maturité Data & IA</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg-page: #f5f7fb;
+      --bg-card: #ffffff;
+      --primary: #2563eb;
+      --primary-soft: #e3edff;
+      --border: #dde2ee;
+      --text: #111827;
+      --muted: #6b7280;
+      --danger: #dc2626;
+      --success: #15803d;
+      --warning: #f59e0b;
+      --radius-lg: 16px;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-page);
+      color: var(--text);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+
+    .page {
+      max-width: 1240px;
+      margin: 32px auto;
+      padding: 0 16px 32px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 16px;
+    }
+
+    header h1 {
+      font-size: 22px;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    header h1 span.icon {
+      font-size: 18px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #ffffff;
+    }
+
+    header .subtitle {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    label {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      padding: 7px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      min-width: 0;
+      background: #f9fafb;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .company-input {
+      min-width: 240px;
+    }
+
+    button {
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #fff;
+      padding: 8px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.25);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      white-space: nowrap;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 28px rgba(37, 99, 235, 0.24);
+    }
+
+    button.secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary-soft);
+      box-shadow: none;
+    }
+
+    button.secondary:hover {
+      background: var(--primary-soft);
+      transform: none;
+      box-shadow: none;
+    }
+
+    button .icon {
+      font-size: 13px;
+    }
+
+    /* Tabs */
+    .tabs-container {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      padding: 4px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      display: inline-flex;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 30px rgba(148, 163, 184, 0.25);
+      backdrop-filter: blur(12px);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+    }
+
+    .tab-button {
+      padding: 7px 16px;
+      font-size: 13px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .tab-button.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .tab-button span.icon {
+      font-size: 12px;
+    }
+
+    .tab-wrapper {
+      margin-top: 10px;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Questionnaire table */
+    .table-container {
+      max-height: 65vh;
+      overflow: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    thead {
+      position: sticky;
+      top: 0;
+      background: linear-gradient(180deg, #f3f6ff 0, #e5edff 100%);
+      z-index: 1;
+    }
+
+    th,
+    td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #edf0f7;
+      vertical-align: top;
+    }
+
+    th {
+      text-align: left;
+      font-weight: 600;
+      font-size: 11px;
+      color: #374151;
+      white-space: nowrap;
+    }
+
+    tr:nth-child(even) td {
+      background: #fbfcff;
+    }
+
+    .id-col {
+      width: 40px;
+      text-align: right;
+      color: #6b7280;
+    }
+
+    .score-col {
+      width: 80px;
+    }
+
+    .comment-col {
+      width: 220px;
+    }
+
+    .score-input {
+      width: 64px;
+      text-align: center;
+    }
+
+    .comment-input {
+      width: 100%;
+      min-width: 160px;
+    }
+
+    .importance-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+    }
+
+    .importance-pill span.icon {
+      font-size: 9px;
+    }
+
+    .importance-Fondation {
+      background: #ecf3ff;
+      border-color: #c5d5ff;
+    }
+
+    .importance-Industrialisation {
+      background: #e6f6ec;
+      border-color: #bddfc8;
+    }
+
+    .importance-Scalabilite {
+      background: #fff7e7;
+      border-color: #f3d9a4;
+    }
+
+    .importance-Innovation {
+      background: #f9edff;
+      border-color: #e1bdf5;
+    }
+
+    /* Dashboard with custom background */
+    .dashboard-shell {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .dashboard-shell::after {
+      /* léger voile blanc pour garder la lisibilité */
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.8));
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .dashboard-header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .dashboard-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .dashboard-title {
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dashboard-title span.icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .dashboard-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .dashboard-company {
+      text-align: right;
+    }
+
+    .dashboard-company-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .dashboard-company-name {
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .dashboard-main {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.6fr);
+      gap: 18px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 900px) {
+      .dashboard-main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .score-panel,
+    .chart-card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 12px 14px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+    }
+
+    .score-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .score-panel-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .score-panel-subtitle {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .score-global-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .score-global-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .score-global {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .score-global-level {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .scoreboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .scoreboard-table th,
+    .scoreboard-table td {
+      border-bottom: 1px solid #edf0f7;
+      padding: 4px 4px;
+      font-size: 11px;
+    }
+
+    .scoreboard-table th {
+      text-align: left;
+      color: #6b7280;
+      font-weight: 600;
+    }
+
+    .scoreboard-table td:first-child {
+      font-weight: 500;
+    }
+
+    .score-value {
+      text-align: right;
+      white-space: nowrap;
+      width: 46px;
+    }
+
+    .score-bar-cell {
+      width: 130px;
+    }
+
+    .score-bar-wrapper {
+      width: 100%;
+      height: 8px;
+      background: #eef2ff;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #e0e7ff;
+    }
+
+    .score-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9);
+      transition: width 0.25s ease;
+    }
+
+    .tag-level {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      background: #f9fafb;
+    }
+
+    .tag-level.low {
+      border-color: rgba(220, 38, 38, 0.25);
+      color: var(--danger);
+      background: #fef2f2;
+    }
+
+    .tag-level.mid {
+      border-color: rgba(245, 158, 11, 0.3);
+      color: var(--warning);
+      background: #fffbeb;
+    }
+
+    .tag-level.high {
+      border-color: rgba(21, 128, 61, 0.25);
+      color: var(--success);
+      background: #ecfdf3;
+    }
+
+    .tag-level span.icon {
+      font-size: 10px;
+    }
+
+    .chart-card {
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .chart-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      background: #f9fafb;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge span.icon {
+      font-size: 9px;
+    }
+
+    .chart-wrapper {
+      flex: 1;
+      position: relative;
+    }
+
+    /* Recommendations Section */
+    .recommendations-section {
+      position: relative;
+      z-index: 1;
+      margin-top: 24px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      border: 2px solid rgba(37, 99, 235, 0.2);
+      box-shadow: 0 8px 32px rgba(37, 99, 235, 0.15);
+    }
+
+    .recommendations-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid rgba(37, 99, 235, 0.1);
+    }
+
+    .recommendations-icon {
+      font-size: 32px;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+    }
+
+    .recommendations-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+    }
+
+    .recommendations-content {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #374151;
+    }
+
+    .recommendations-greeting {
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .recommendations-greeting strong {
+      color: var(--primary);
+    }
+
+    .recommendations-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .recommendation-item {
+      position: relative;
+      padding: 16px 20px 16px 50px;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .recommendation-item:hover {
+      transform: translateX(4px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+    }
+
+    .recommendation-item::before {
+      content: "→";
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .recommendation-item strong {
+      color: #0c4a6e;
+      font-weight: 600;
+    }
+
+    /* Weight Legend */
+    .weight-legend {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #fef3c7;
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #78350f;
+    }
+
+    .weight-legend-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #92400e;
+    }
+
+    .weight-legend-title .icon {
+      font-size: 14px;
+    }
+
+    .weight-legend-content {
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .weight-legend-content p {
+      margin: 4px 0;
+    }
+
+    .weight-legend-list {
+      margin: 6px 0;
+      padding-left: 18px;
+    }
+
+    .weight-legend-list li {
+      margin: 3px 0;
+    }
+
+    .weight-legend-list strong {
+      color: #92400e;
+    }
+
+    .weight-legend-note {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(146, 64, 14, 0.2);
+      font-size: 10px;
+      font-style: italic;
+    }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+      }
+
+      html,
+      body {
+        width: 297mm;
+        height: 210mm;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      body {
+        background: white !important;
+      }
+
+      /* on masque tout ce qui n'est pas le dashboard */
+      .no-print {
+        display: none !important;
+      }
+
+      .tab-content {
+        display: none !important;
+      }
+
+      .page {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+        width: 297mm !important;
+        height: 210mm !important;
+        overflow: hidden !important;
+      }
+
+      /* la page imprimée = une slide A4 paysage avec le fond BayBridge */
+      #tab-dashboard {
+        display: block !important;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 297mm !important;
+        height: 210mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        page-break-after: avoid !important;
+        page-break-before: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .dashboard-shell {
+        margin: 0 !important;
+        padding: 8mm 12mm !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        height: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        background-size: cover !important;
+        background-position: center !important;
+        position: relative !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        transform: scale(0.82) !important;
+        transform-origin: center center !important;
+        overflow: hidden !important;
+      }
+
+      .dashboard-shell::after {
+        display: none !important;
+      }
+
+      .dashboard-main {
+        page-break-inside: avoid !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header class="no-print">
+      <div>
+        <h1>
+          <span class="icon">▣</span>
+          <span>Diagnostic de maturité Data &amp; IA</span>
+        </h1>
+        <div class="subtitle">
+          Saisissez les scores dans le questionnaire, puis basculez sur le dashboard pour une vue synthétique à
+          partager.
+        </div>
+      </div>
+      <div class="header-right">
+        <div>
+          <label for="companyName">Entreprise</label>
+          <input id="companyName" type="text" class="company-input" placeholder="Nom du client" />
+        </div>
+        <button type="button" class="secondary"
+          onclick="document.querySelector('[data-tab=&quot;tab-dashboard&quot;]').click()">
+          <span class="icon">▥</span>
+          Voir le dashboard
+        </button>
+        <button type="button" onclick="window.print()">
+          <span class="icon">⧉</span>
+          Exporter le dashboard en PDF
+        </button>
+      </div>
+    </header>
+
+    <div class="no-print">
+      <div class="tabs-container">
+        <div class="tabs">
+          <button class="tab-button active" data-tab="tab-questions">
+            <span class="icon">▤</span>
+            <span>Questionnaire</span>
+          </button>
+          <button class="tab-button" data-tab="tab-dashboard">
+            <span class="icon">▥</span>
+            <span>Dashboard</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-wrapper">
+      <!-- Onglet 1 : Questionnaire (les 64 questions) -->
+      <section id="tab-questions" class="tab-content active">
+        <div class="card">
+          <p style="font-size:12px; color:var(--muted); margin-top:0; margin-bottom:10px;">
+            Saisissez un score entre 1 et 5 pour chaque question (optionnellement des commentaires). Le dashboard se met
+            à jour automatiquement.
+          </p>
+          <div style="margin-bottom: 16px;">
+            <button type="button" onclick="exportToExcel()">
+              <span class="icon">▤</span>
+              Exporter Excel Questionnaire
+            </button>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th class="id-col">ID</th>
+                  <th>Dimension</th>
+                  <th>Question</th>
+                  <th class="score-col">Score (1–5)</th>
+                  <th class="comment-col">Commentaire</th>
+                  <th>Importance</th>
+                  <th>Poids défaut</th>
+                  <th>Poids novice</th>
+                  <th>Poids intermédiaire</th>
+                  <th>Poids avancé</th>
+                  <th>Poids leader</th>
+                </tr>
+              </thead>
+              <tbody id="questionsBody">
+                <!-- 1–8 Stratégie & Gouvernance -->
+                <tr>
+                  <td class="id-col">1</td>
+                  <td>Stratégie &amp; Gouvernance</td>
+                  <td>Votre organisation dispose-t-elle d’une stratégie Data &amp; IA formalisée, partagée et alignée
+                    avec la stratégie globale de l’entreprise ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Fondation"><span class="icon">●</span>Fondation</span>
+                  </td>
+                  <td class="weight-default">4</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td class="id-col">2</td>
+                  <td>Stratégie &amp; Gouvernance</td>
+                  <td>Une feuille de route Data &amp; IA à 12–24 mois est-elle définie et priorisée ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Fondation"><span class="icon">●</span>Fondation</span>
+                  </td>
+                  <td class="weight-default">4</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td class="id-col">3</td>
+                  <td>Stratégie &amp; Gouvernance</td>
+                  <td>Existe-t-il une instance de gouvernance (comité Data/IA) permettant d’arbitrer les priorités et
+                    les budgets ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td class="id-col">4</td>
+                  <td>Stratégie &amp; Gouvernance</td>
+                  <td>Les rôles Data (CDO, Data Owners, Data Stewards, Product Owners Data/IA) sont-ils clairement
+                    définis et opérationnels ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Fondation"><span class="icon">●</span>Fondation</span>
+                  </td>
+                  <td class="weight-default">4</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td class="id-col">5</td>
+                  <td>Stratégie &amp; Gouvernance</td>
+                  <td>La gouvernance des données (qualité, conformité, accès, confidentialité) est-elle formalisée et
+                    appliquée à l’échelle de l’organisation ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">6</td>
+                  <td>Stratégie &amp; Gouvernance</td>
+                  <td>Les directions métiers participent-elles à l’identification, l’évaluation et la priorisation des
+                    cas d’usage Data &amp; IA ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td class="id-col">7</td>
+                  <td>Stratégie &amp; Gouvernance</td>
+                  <td>Les investissements Data/IA sont-ils justifiés via des objectifs business mesurables (ROI,
+                    productivité, économies, réduction du risque) ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>5</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td class="id-col">8</td>
+                  <td>Stratégie &amp; Gouvernance</td>
+                  <td>Un processus de gestion des risques liés à l’IA (éthique, biais, confidentialité, conformité)
+                    est-il en place ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                </tr>
+
+                <!-- 9–16 Architecture & Plateformes Data -->
+                <tr>
+                  <td class="id-col">9</td>
+                  <td>Architecture &amp; Plateformes Data</td>
+                  <td>Disposez-vous d’une architecture Data unifiée de type Lakehouse (incluant Data Lake, tables
+                    transactionnelles, Delta Lake ou équivalent) ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Fondation"><span class="icon">●</span>Fondation</span>
+                  </td>
+                  <td class="weight-default">4</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">10</td>
+                  <td>Architecture &amp; Plateformes Data</td>
+                  <td>L’architecture est-elle scalable et capable d’absorber de nouveaux volumes, cas d’usage et
+                    workloads ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>5</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td class="id-col">11</td>
+                  <td>Architecture &amp; Plateformes Data</td>
+                  <td>Les données issues de sources hétérogènes sont-elles intégrées de manière cohérente et
+                    standardisée ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">12</td>
+                  <td>Architecture &amp; Plateformes Data</td>
+                  <td>Un catalogue de données est-il en place et maintenu, incluant métadonnées, lineage et règles
+                    d’usage ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">13</td>
+                  <td>Architecture &amp; Plateformes Data</td>
+                  <td>Les mécanismes de sécurité (IAM, RBAC, audit logs, gestion des secrets) sont-ils centralisés et
+                    standardisés ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Fondation"><span class="icon">●</span>Fondation</span>
+                  </td>
+                  <td class="weight-default">4</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">14</td>
+                  <td>Architecture &amp; Plateformes Data</td>
+                  <td>Le cycle de vie des données est-il structuré (bronze, silver, gold) avec historisation et
+                    versioning fiabilisés ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">15</td>
+                  <td>Architecture &amp; Plateformes Data</td>
+                  <td>Disposez-vous d’une observabilité Data (fraîcheur, disponibilité, incidents, SLA) ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>5</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td class="id-col">16</td>
+                  <td>Architecture &amp; Plateformes Data</td>
+                  <td>Un dispositif FinOps est-il en place pour suivre, optimiser et piloter les coûts Data &amp; IA ?
+                  </td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>5</td>
+                  <td>5</td>
+                </tr>
+
+                <!-- 17–24 Data Engineering -->
+                <tr>
+                  <td class="id-col">17</td>
+                  <td>Data Engineering</td>
+                  <td>Les pipelines d’ingestion et de transformation sont-ils automatisés, robustes et monitorés ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>4</td>
+                </tr>
+                <tr>
+                  <td class="id-col">18</td>
+                  <td>Data Engineering</td>
+                  <td>Utilisez-vous des pipelines en streaming ou quasi temps réel lorsque cela est nécessaire ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>5</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td class="id-col">19</td>
+                  <td>Data Engineering</td>
+                  <td>Une part significative du code Data est-elle standardisée, modulaire et réutilisable ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">20</td>
+                  <td>Data Engineering</td>
+                  <td>Les traitements batch et streaming sont-ils optimisés en termes de performance et de coût ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>5</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td class="id-col">21</td>
+                  <td>Data Engineering</td>
+                  <td>Disposez-vous d’un framework d’ingestion et de transformation partagé (standards, templates,
+                    bonnes pratiques) ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">22</td>
+                  <td>Data Engineering</td>
+                  <td>Les pipelines sont-ils orchestrés via un outil unique (Workflows, Airflow, etc.) ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">23</td>
+                  <td>Data Engineering</td>
+                  <td>Les pipelines sont-ils intégrés à un processus CI/CD (tests, déploiements, validations
+                    automatiques) ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>2</td>
+                  <td>4</td>
+                  <td>5</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td class="id-col">24</td>
+                  <td>Data Engineering</td>
+                  <td>Des tests de qualité des données sont-ils intégrés dans les pipelines (tests unitaires, tests de
+                    schema, seuils qualité) ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>5</td>
+                  <td>5</td>
+                </tr>
+
+                <!-- 25–32 Qualité & Gouvernance des données -->
+                <tr>
+                  <td class="id-col">25</td>
+                  <td>Qualité &amp; Gouvernance des données</td>
+                  <td>Un système de mesure de la qualité des données est-il en place sur les datasets critiques ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">26</td>
+                  <td>Qualité &amp; Gouvernance des données</td>
+                  <td>Les règles de qualité sont-elles documentées, automatisées et monitorées ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">27</td>
+                  <td>Qualité &amp; Gouvernance des données</td>
+                  <td>Les obligations de conformité (RGPD, privacy, souveraineté) sont-elles centralisées et contrôlées
+                    ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Fondation"><span class="icon">●</span>Fondation</span>
+                  </td>
+                  <td class="weight-default">4</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>4</td>
+                </tr>
+                <tr>
+                  <td class="id-col">28</td>
+                  <td>Qualité &amp; Gouvernance des données</td>
+                  <td>Les métadonnées sont-elles gérées, tenues à jour et alignées entre équipes IT et métiers ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">29</td>
+                  <td>Qualité &amp; Gouvernance des données</td>
+                  <td>Des mécanismes de détection d’anomalies ou de dérives de données sont-ils intégrés ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>5</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td class="id-col">30</td>
+                  <td>Qualité &amp; Gouvernance des données</td>
+                  <td>Les utilisateurs métiers disposent-ils d’un accès simple à des données certifiées et de confiance
+                    ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">31</td>
+                  <td>Qualité &amp; Gouvernance des données</td>
+                  <td>Utilisez-vous des data contracts entre producteurs et consommateurs ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>5</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td class="id-col">32</td>
+                  <td>Qualité &amp; Gouvernance des données</td>
+                  <td>Disposez-vous d’un lineage complet (descendant et ascendant) des données critiques ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>4</td>
+                </tr>
+
+                <!-- 33–39 Analytics & BI -->
+                <tr>
+                  <td class="id-col">33</td>
+                  <td>Analytics &amp; BI</td>
+                  <td>Les directions métiers disposent-elles de dashboards fiables, à jour et adaptés à leurs besoins
+                    opérationnels ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">34</td>
+                  <td>Analytics &amp; BI</td>
+                  <td>Les dashboards reposent-ils sur des datasets gouvernés, documentés et certifiés ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>3</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">35</td>
+                  <td>Analytics &amp; BI</td>
+                  <td>Un modèle de données unifié (ou semantic layer) est-il en place à l’échelle des domaines ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>5</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td class="id-col">36</td>
+                  <td>Analytics &amp; BI</td>
+                  <td>Les utilisateurs sont-ils en mesure d’explorer les données en self-service de manière sécurisée et
+                    gouvernée ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>5</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td class="id-col">37</td>
+                  <td>Analytics &amp; BI</td>
+                  <td>Les KPIs sont-ils harmonisés entre équipes et connectés à une source unique ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">38</td>
+                  <td>Analytics &amp; BI</td>
+                  <td>Les performances d’accès aux données répondent-elles aux exigences opérationnelles ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>5</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td class="id-col">39</td>
+                  <td>Analytics &amp; BI</td>
+                  <td>Mesurez-vous l’adoption, l’usage et l’impact business des tableaux de bord ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>5</td>
+                  <td>5</td>
+                </tr>
+
+                <!-- 40–48 Machine Learning & MLOps -->
+                <tr>
+                  <td class="id-col">40</td>
+                  <td>Machine Learning &amp; MLOps</td>
+                  <td>Des modèles ML sont-ils aujourd’hui déployés en production ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>1</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                </tr>
+                <tr>
+                  <td class="id-col">41</td>
+                  <td>Machine Learning &amp; MLOps</td>
+                  <td>Disposez-vous d’un pipeline ML complet (dataset, feature engineering, entraînement, déploiement,
+                    monitoring) ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>1</td>
+                  <td>3</td>
+                  <td>5</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td class="id-col">42</td>
+                  <td>Machine Learning &amp; MLOps</td>
+                  <td>Le versioning des modèles, des données, des notebooks et des features est-il automatisé ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>1</td>
+                  <td>3</td>
+                  <td>5</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td class="id-col">43</td>
+                  <td>Machine Learning &amp; MLOps</td>
+                  <td>Un environnement standardisé est-il disponible pour la préparation, l’entraînement et le test des
+                    modèles ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                </tr>
+                <tr>
+                  <td class="id-col">44</td>
+                  <td>Machine Learning &amp; MLOps</td>
+                  <td>Les performances des modèles sont-elles monitorées (drift, performance business, dérive des
+                    features) ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>1</td>
+                  <td>3</td>
+                  <td>5</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td class="id-col">45</td>
+                  <td>Machine Learning &amp; MLOps</td>
+                  <td>Le retraining est-il orchestré ou automatisé ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>1</td>
+                  <td>3</td>
+                  <td>5</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td class="id-col">46</td>
+                  <td>Machine Learning &amp; MLOps</td>
+                  <td>Les métiers utilisent-ils les prédictions dans leurs processus quotidiens ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                </tr>
+                <tr>
+                  <td class="id-col">47</td>
+                  <td>Machine Learning &amp; MLOps</td>
+                  <td>Un feature store est-il utilisé pour centraliser et réutiliser les features ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>1</td>
+                  <td>3</td>
+                  <td>5</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td class="id-col">48</td>
+                  <td>Machine Learning &amp; MLOps</td>
+                  <td>Disposez-vous d’un mécanisme d’A/B testing ou de validation business des modèles ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>1</td>
+                  <td>3</td>
+                  <td>5</td>
+                  <td>5</td>
+                </tr>
+
+                <!-- 49–57 IA Générative & LLMOps -->
+                <tr>
+                  <td class="id-col">49</td>
+                  <td>IA Générative &amp; LLMOps</td>
+                  <td>Avez-vous identifié et priorisé des cas d’usage IA générative à fort impact ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Innovation"><span class="icon">●</span>Innovation</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>1</td>
+                  <td>2</td>
+                  <td>4</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td class="id-col">50</td>
+                  <td>IA Générative &amp; LLMOps</td>
+                  <td>Utilisez-vous un framework RAG, des modèles spécialisés ou des techniques de fine-tuning ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Innovation"><span class="icon">●</span>Innovation</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>1</td>
+                  <td>2</td>
+                  <td>4</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td class="id-col">51</td>
+                  <td>IA Générative &amp; LLMOps</td>
+                  <td>Une stratégie de gestion des données non structurées (textes, documents, multimédia) est-elle en
+                    place ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                </tr>
+                <tr>
+                  <td class="id-col">52</td>
+                  <td>IA Générative &amp; LLMOps</td>
+                  <td>Les prompts, workflows IA et chaînes de traitement sont-ils versionnés, testés et standardisés ?
+                  </td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>1</td>
+                  <td>2</td>
+                  <td>4</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td class="id-col">53</td>
+                  <td>IA Générative &amp; LLMOps</td>
+                  <td>Les mécanismes de sécurité, confidentialité et filtrage de contenu sont-ils appliqués à l’IA
+                    générative ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Fondation"><span class="icon">●</span>Fondation</span>
+                  </td>
+                  <td class="weight-default">4</td>
+                  <td>3</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">54</td>
+                  <td>IA Générative &amp; LLMOps</td>
+                  <td>Disposez-vous d’un système d’évaluation LLM (qualité, hallucination, cohérence, sécurité) ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>1</td>
+                  <td>2</td>
+                  <td>4</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td class="id-col">55</td>
+                  <td>IA Générative &amp; LLMOps</td>
+                  <td>Les embeddings, vector stores et indexations sont-ils gérés dans une architecture gouvernée ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Scalabilite"><span class="icon">●</span>Scalabilité</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>1</td>
+                  <td>2</td>
+                  <td>4</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td class="id-col">56</td>
+                  <td>IA Générative &amp; LLMOps</td>
+                  <td>Mesurez-vous l’impact business des POCs ou solutions IA générative ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Innovation"><span class="icon">●</span>Innovation</span>
+                  </td>
+                  <td class="weight-default">5</td>
+                  <td>1</td>
+                  <td>2</td>
+                  <td>4</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td class="id-col">57</td>
+                  <td>IA Générative &amp; LLMOps</td>
+                  <td>Disposez-vous d’un audit trail complet des interactions LLM (requêtes, réponses, logs) ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                </tr>
+
+                <!-- 58–64 Organisation & Compétences -->
+                <tr>
+                  <td class="id-col">58</td>
+                  <td>Organisation &amp; Compétences</td>
+                  <td>Les équipes métiers sont-elles formées aux usages Data &amp; IA ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Fondation"><span class="icon">●</span>Fondation</span>
+                  </td>
+                  <td class="weight-default">4</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">59</td>
+                  <td>Organisation &amp; Compétences</td>
+                  <td>Disposez-vous de compétences suffisantes en Data Engineering, Data Science, ML Engineering,
+                    Analytics et LLMOps ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Fondation"><span class="icon">●</span>Fondation</span>
+                  </td>
+                  <td class="weight-default">4</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">60</td>
+                  <td>Organisation &amp; Compétences</td>
+                  <td>Les équipes collaborent-elles efficacement entre IT, Data et métiers ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">61</td>
+                  <td>Organisation &amp; Compétences</td>
+                  <td>Une structure d’accélération (Data Lab, CoE, squad IA) existe-t-elle pour industrialiser et
+                    prioriser les initiatives ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">62</td>
+                  <td>Organisation &amp; Compétences</td>
+                  <td>Les initiatives Data/IA sont-elles intégrées dans les processus opérationnels de l’entreprise ?
+                  </td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">63</td>
+                  <td>Organisation &amp; Compétences</td>
+                  <td>Disposez-vous d’une communauté Data &amp; IA (guilde, standards, revues de code/notebooks) ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Industrialisation"><span
+                        class="icon">●</span>Industrialisation</span></td>
+                  <td class="weight-default">4</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td class="id-col">64</td>
+                  <td>Organisation &amp; Compétences</td>
+                  <td>Un budget ou plan de montée en compétence continue existe-t-il pour les équipes Data, IT et
+                    métiers ?</td>
+                  <td><input type="number" min="1" max="5" step="0.1" class="score-input"></td>
+                  <td><input type="text" class="comment-input"></td>
+                  <td><span class="importance-pill importance-Fondation"><span class="icon">●</span>Fondation</span>
+                  </td>
+                  <td class="weight-default">4</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>4</td>
+                  <td>3</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Weight Legend -->
+          <div class="weight-legend">
+            <div class="weight-legend-title">
+              <span class="icon">ⓘ</span>
+              <strong>Explication des poids :</strong>
+            </div>
+            <div class="weight-legend-content">
+              <p>Les colonnes de poids permettent d'ajuster l'importance de chaque question selon le niveau de maturité
+                visé :</p>
+              <ul class="weight-legend-list">
+                <li><strong>Poids défaut</strong> : Pondération standard utilisée pour le calcul du score global</li>
+                <li><strong>Poids novice</strong> : Questions prioritaires pour les organisations débutantes en Data &
+                  IA</li>
+                <li><strong>Poids intermédiaire</strong> : Questions clés pour structurer votre approche Data</li>
+                <li><strong>Poids avancé</strong> : Focus sur l'industrialisation et les bonnes pratiques</li>
+                <li><strong>Poids leader</strong> : Critères d'excellence pour les organisations matures</li>
+              </ul>
+              <p class="weight-legend-note">► <em>Le dashboard utilise actuellement le "Poids défaut" pour calculer les
+                  scores.</em></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Onglet 2 : Dashboard -->
+      <section id="tab-dashboard" class="tab-content">
+        <div class="dashboard-shell">
+          <div class="dashboard-header">
+            <div class="dashboard-title-block">
+              <div class="dashboard-title">
+                <span class="icon">▥</span>
+                <span>Dashboard de maturité</span>
+              </div>
+              <div class="dashboard-subtitle">
+                Score global et scores par dimension, pondérés par les poids par défaut.
+              </div>
+            </div>
+            <div class="dashboard-company">
+              <div class="dashboard-company-label">Entreprise</div>
+              <div class="dashboard-company-name" id="companyNameDisplay">Non renseignée</div>
+            </div>
+          </div>
+
+          <div class="dashboard-main">
+            <!-- Scoreboard -->
+            <div class="score-panel">
+              <div class="score-panel-header">
+                <div>
+                  <div class="score-panel-title">Score global</div>
+                  <div class="score-panel-subtitle">Moyenne pondérée sur l’ensemble du questionnaire</div>
+                </div>
+                <div class="score-global-wrapper">
+                  <div class="score-global-label">Score</div>
+                  <div class="score-global" id="globalScore">–</div>
+                  <div class="score-global-level" id="globalLevel">Non évalué</div>
+                </div>
+              </div>
+              <table class="scoreboard-table">
+                <thead>
+                  <tr>
+                    <th>Dimension</th>
+                    <th class="score-value">Score</th>
+                    <th class="score-bar-cell">Profil</th>
+                    <th>Niveau</th>
+                  </tr>
+                </thead>
+                <tbody id="scoreboardBody"></tbody>
+              </table>
+            </div>
+
+            <!-- Chart -->
+            <div class="chart-card">
+              <div class="chart-header">
+                <div class="chart-title">Scores par dimension</div>
+                <div class="badges">
+                  <span class="badge">
+                    <span class="icon">■</span>
+                    Score moyen (0–5)
+                  </span>
+                </div>
+              </div>
+              <div class="chart-wrapper">
+                <canvas id="barChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recommendations Section -->
+          <div class="recommendations-section" id="recommendationsSection">
+            <div class="recommendations-header">
+              <h3 class="recommendations-title">Recommandations personnalisées</h3>
+            </div>
+            <div class="recommendations-content" id="recommendations Content">
+              <p class="recommendations-greeting">
+                <strong>Bonjour <span id="customerNameReco">Client</span>,</strong>
+              </p>
+              <p>Sur la base de vos résultats, voici nos recommandations :</p>
+              <div id="recommendationsList" class="recommendations-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const DIMENSIONS = [
+      "Stratégie & Gouvernance",
+      "Architecture & Plateformes Data",
+      "Data Engineering",
+      "Qualité & Gouvernance des données",
+      "Analytics & BI",
+      "Machine Learning & MLOps",
+      "IA Générative & LLMOps",
+      "Organisation & Compétences"
+    ];
+
+    // Onglets
+    document.querySelectorAll(".tab-button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-button").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(target).classList.add("active");
+      });
+    });
+
+    // Nom d’entreprise
+    const companyInput = document.getElementById("companyName");
+    const companyDisplay = document.getElementById("companyNameDisplay");
+    companyInput.addEventListener("input", () => {
+      companyDisplay.textContent = companyInput.value.trim() || "Non renseignée";
+    });
+
+    // Calcul des scores
+    function computeScores() {
+      const rows = Array.from(document.querySelectorAll("#questionsBody tr"));
+      const perDim = {};
+      DIMENSIONS.forEach(dim => { perDim[dim] = { sumWeighted: 0, sumWeights: 0 }; });
+      let globalWeighted = 0;
+      let globalWeights = 0;
+
+      rows.forEach(row => {
+        const cells = row.cells;
+        const dim = cells[1].textContent.trim();
+        const input = row.querySelector(".score-input");
+        if (!input) return;
+        const raw = input.value.replace(",", ".");
+        const score = parseFloat(raw);
+        const weightCell = row.querySelector(".weight-default");
+        const weight = weightCell ? parseFloat(weightCell.textContent) : 1;
+
+        if (!isNaN(score) && score > 0) {
+          if (!perDim[dim]) perDim[dim] = { sumWeighted: 0, sumWeights: 0 };
+          perDim[dim].sumWeighted += score * weight;
+          perDim[dim].sumWeights += weight;
+          globalWeighted += score * weight;
+          globalWeights += weight;
+        }
+      });
+
+      const results = {};
+      DIMENSIONS.forEach(dim => {
+        const d = perDim[dim];
+        results[dim] = d.sumWeights > 0 ? d.sumWeighted / d.sumWeights : null;
+      });
+      const global = globalWeights > 0 ? globalWeighted / globalWeights : null;
+      return { perDim: results, global };
+    }
+
+    function levelFromScore(score) {
+      if (score === null || isNaN(score)) return { label: "Non évalué", cls: "mid" };
+      if (score < 2) return { label: "Faible", cls: "low" };
+      if (score < 3) return { label: "Insuffisant", cls: "low" };
+      if (score < 3.5) return { label: "Intermédiaire", cls: "mid" };
+      if (score < 4.3) return { label: "Mature", cls: "high" };
+      return { label: "Avancé", cls: "high" };
+    }
+
+    function updateScoreboard() {
+      const { perDim, global } = computeScores();
+      const tbody = document.getElementById("scoreboardBody");
+      tbody.innerHTML = "";
+
+      DIMENSIONS.forEach(dim => {
+        const score = perDim[dim];
+        const tr = document.createElement("tr");
+
+        const tdDim = document.createElement("td");
+        tdDim.textContent = dim;
+
+        const tdScore = document.createElement("td");
+        tdScore.className = "score-value";
+        tdScore.textContent = score !== null ? score.toFixed(1).replace(".", ",") : "–";
+
+        const tdBar = document.createElement("td");
+        tdBar.className = "score-bar-cell";
+        const barWrap = document.createElement("div");
+        barWrap.className = "score-bar-wrapper";
+        const barFill = document.createElement("div");
+        barFill.className = "score-bar-fill";
+        const percent = score !== null ? Math.max(0, Math.min(5, score)) / 5 * 100 : 0;
+        barFill.style.width = percent + "%";
+        if (score === null) {
+          barFill.style.background = "transparent";
+        } else if (score < 2.5) {
+          barFill.style.background = "linear-gradient(90deg,#fecaca,#f87171)";
+        } else if (score < 3.5) {
+          barFill.style.background = "linear-gradient(90deg,#fee7b8,#fbbf24)";
+        } else {
+          barFill.style.background = "linear-gradient(90deg,#bbf7d0,#22c55e)";
+        }
+        barWrap.appendChild(barFill);
+        tdBar.appendChild(barWrap);
+
+        const tdLevel = document.createElement("td");
+        const level = levelFromScore(score);
+        const tag = document.createElement("span");
+        tag.className = "tag-level " + level.cls;
+        const icon = document.createElement("span");
+        icon.className = "icon";
+        icon.textContent = level.cls === "high" ? "▲" : (level.cls === "low" ? "▼" : "◆");
+        const text = document.createElement("span");
+        text.textContent = level.label;
+        tag.appendChild(icon);
+        tag.appendChild(text);
+        tdLevel.appendChild(tag);
+
+        tr.appendChild(tdDim);
+        tr.appendChild(tdScore);
+        tr.appendChild(tdBar);
+        tr.appendChild(tdLevel);
+
+        tbody.appendChild(tr);
+      });
+
+      const globalElem = document.getElementById("globalScore");
+      const globalLevelElem = document.getElementById("globalLevel");
+      if (global !== null) {
+        globalElem.textContent = global.toFixed(1).replace(".", ",");
+        const level = levelFromScore(global);
+        globalLevelElem.textContent = level.label;
+      } else {
+        globalElem.textContent = "–";
+        globalLevelElem.textContent = "Non évalué";
+      }
+    }
+
+    let barChart;
+
+    function updateChart() {
+      const { perDim } = computeScores();
+      const ctx = document.getElementById("barChart").getContext("2d");
+      const data = DIMENSIONS.map(dim => perDim[dim] !== null ? perDim[dim] : 0);
+
+      if (barChart) {
+        barChart.data.datasets[0].data = data;
+        barChart.update();
+        return;
+      }
+
+      barChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: DIMENSIONS,
+          datasets: [{
+            label: "Score moyen",
+            data: data,
+            backgroundColor: "rgba(37, 99, 235, 0.85)",
+            borderRadius: 6,
+            maxBarThickness: 32
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              ticks: { font: { size: 10 } },
+              grid: { display: false }
+            },
+            y: {
+              beginAtZero: true,
+              max: 5,
+              ticks: { stepSize: 1, font: { size: 10 } },
+              grid: { color: "#e5e7eb" }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: "#0f172a",
+              titleFont: { size: 11 },
+              bodyFont: { size: 11 },
+              padding: 8,
+              callbacks: {
+                label: function (context) {
+                  return "Score: " + context.parsed.y.toFixed(1);
+                }
+              }
+            }
+          },
+          animation: { duration: 280 }
+        }
+      });
+    }
+
+    function recalcAll() {
+      updateScoreboard();
+      updateChart();
+      updateRecommendations();
+    }
+
+    // Update recommendations based on scores
+    function updateRecommendations() {
+      const { perDim, global } = computeScores();
+      const companyName = document.getElementById("companyName").value.trim() || "Client";
+      document.getElementById("customerNameReco").textContent = companyName;
+
+      const recommendationsList = document.getElementById("recommendationsList");
+      recommendationsList.innerHTML = "";
+
+      if (global === null || isNaN(global)) {
+        recommendationsList.innerHTML = '<div class="recommendation-item">Veuillez compléter le questionnaire pour obtenir des recommandations personnalisées.</div>';
+        return;
+      }
+
+      const recommendations = [];
+
+      // Global recommendations based on overall score
+      if (global < 2.5) {
+        recommendations.push({
+          text: "<strong>Fondation urgente :</strong> Votre maturité Data & IA est à un stade initial. Nous recommandons de commencer par définir une stratégie Data claire, nommer un responsable Data et mettre en place une gouvernance basique."
+        });
+      } else if (global < 3.5) {
+        recommendations.push({
+          text: "<strong>Structuration nécessaire :</strong> Vous avez posé certaines bases, mais il est temps de structurer votre démarche Data. Priorisez l'architecture de vos plateformes Data et l'amélioration de la qualité des données."
+        });
+      } else if (global < 4.3) {
+        recommendations.push({
+          text: "<strong>Accélération et industrialisation :</strong> Votre niveau de maturité est solide. Concentrez-vous sur l'industrialisation de vos cas d'usage et l'adoption de pratiques MLOps avancées."
+        });
+      } else {
+        recommendations.push({
+          text: "<strong>Excellence et innovation :</strong> Félicitations ! Votre maturité est excellente. Maintenez cette dynamique en explorant l'IA Générative et en optimisant continuellement vos processus."
+        });
+      }
+
+      // Dimension-specific recommendations
+      DIMENSIONS.forEach(dim => {
+        const score = perDim[dim];
+        if (score !== null && score < 3) {
+          let recommendation = "";
+          switch (dim) {
+            case "Stratégie & Gouvernance":
+              recommendation = "<strong>Stratégie & Gouvernance :</strong> Formalisez votre stratégie Data & IA et créez un comité de gouvernance pour piloter les initiatives.";
+              break;
+            case "Architecture & Plateformes Data":
+              recommendation = "<strong>Architecture & Plateformes :</strong> Investissez dans une plateforme Data moderne (Cloud, Data Lake) et définissez une architecture scalable.";
+              break;
+            case "Data Engineering":
+              recommendation = "<strong>Data Engineering :</strong> Automatisez vos pipelines de données et mettez en place des processus ETL/ELT robustes.";
+              break;
+            case "Qualité & Gouvernance des données":
+              recommendation = "<strong>Qualité des données :</strong> Implémentez des contrôles qualité systématiques et documentez vos données (Data Catalog).";
+              break;
+            case "Analytics & BI":
+              recommendation = "<strong>Analytics & BI :</strong> Déployez des outils de visualisation modernes et formez vos équipes à l'analyse de données.";
+              break;
+            case "Machine Learning & MLOps":
+              recommendation = "<strong>Machine Learning :</strong> Structurez vos projets ML avec des pratiques MLOps (versioning, monitoring, déploiement automatisé).";
+              break;
+            case "IA Générative & LLMOps":
+              recommendation = "<strong>IA Générative :</strong> Explorez les cas d'usage de l'IA Générative pertinents pour votre métier et sécurisez leur déploiement.";
+              break;
+            case "Organisation & Compétences":
+              recommendation = "<strong>Organisation & Compétences :</strong> Recrutez ou formez des profils Data (Data Scientists, Data Engineers) et favorisez la culture Data.";
+              break;
+          }
+          if (recommendation) recommendations.push({ text: recommendation });
+        }
+      });
+
+      // Add all recommendations to the DOM
+      recommendations.forEach(reco => {
+        const div = document.createElement("div");
+        div.className = "recommendation-item";
+        div.innerHTML = reco.text;
+        recommendationsList.appendChild(div);
+      });
+    }
+
+    // Export to Excel function
+    function exportToExcel() {
+      const rows = Array.from(document.querySelectorAll("#questionsBody tr"));
+      const companyName = document.getElementById("companyName").value.trim() || "Client";
+
+      // Create CSV content
+      let csv = "\uFEFFEntreprise," + companyName + "\n\n";
+      csv += "ID,Dimension,Question,Score,Commentaire,Importance,Poids Défaut,Poids Novice,Poids Intermédiaire,Poids Avancé,Poids Leader\n";
+
+      rows.forEach(row => {
+        const cells = row.cells;
+        const id = cells[0].textContent.trim();
+        const dimension = cells[1].textContent.trim();
+        const question = cells[2].textContent.trim().replace(/"/g, '""');
+        const scoreInput = row.querySelector(".score-input");
+        const score = scoreInput ? scoreInput.value : "";
+        const commentInput = row.querySelector(".comment-input");
+        const comment = commentInput ? commentInput.value.replace(/"/g, '""') : "";
+        const importance = cells[5].textContent.trim();
+        const weights = [
+          cells[6].textContent.trim(),
+          cells[7].textContent.trim(),
+          cells[8].textContent.trim(),
+          cells[9].textContent.trim(),
+          cells[10].textContent.trim()
+        ];
+
+        csv += `${id},"${dimension}","${question}",${score},"${comment}","${importance}",${weights.join(",")}\n`;
+      });
+
+      // Create download link
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      const url = URL.createObjectURL(blob);
+      link.setAttribute("href", url);
+      link.setAttribute("download", `questionnaire_${companyName.replace(/\s+/g, "_")}_${new Date().toISOString().split("T")[0]}.csv`);
+      link.style.visibility = "hidden";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".score-input").forEach(input => {
+        input.addEventListener("input", recalcAll);
+      });
+      // Update customer name in recommendations when changed
+      document.getElementById("companyName").addEventListener("input", () => {
+        const name = document.getElementById("companyName").value.trim() || "Client";
+        document.getElementById("customerNameReco").textContent = name;
+      });
+      recalcAll();
+    });
+  </script>
+</body>
+
+</html>

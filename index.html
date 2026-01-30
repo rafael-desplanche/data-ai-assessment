@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BayBridgeDigital - AI Agentic Powerhouse</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        (function () {
+            emailjs.init({ publicKey: "3Pyyi-OrPR87kntAd" });
+        })();
+    </script>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+    <style>
+        :root {
+            --color-bg: #001233;
+            --color-surface: rgba(2, 12, 38, 0.7);
+            --color-surface-hover: rgba(30, 41, 59, 0.6);
+            --color-primary: #3b82f6;
+            --color-primary-light: #60a5fa;
+            --color-text-main: #ffffff;
+            --color-text-muted: #94a3b8;
+
+            --container-width: 1200px;
+            --header-height: 90px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-height);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- Background --- */
+        .network-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-color: var(--color-bg);
+            background-image: url('network_nodes_background.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.6;
+            /* Increased opacity for visibility */
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, transparent 0%, var(--color-bg) 90%);
+        }
+
+        /* --- Animations --- */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Text Hover Effects */
+        .hover-glow {
+            transition: 0.3s;
+        }
+
+        .hover-glow:hover {
+            color: var(--color-primary-light);
+            text-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+
+        /* Layout */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 120px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--header-height);
+            background: rgba(0, 18, 51, 0.6);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo-img {
+            height: 50px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        nav a:hover {
+            opacity: 1;
+            color: var(--color-primary-light);
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.6);
+            background: #2563eb;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-primary);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        /* --- Hero --- */
+        .hero {
+            padding-top: 180px;
+            padding-bottom: 100px;
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 8vw, 5.5rem);
+            margin-bottom: 24px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            color: #ffffff;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--color-primary-light);
+            font-weight: 700;
+            margin-bottom: 24px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- Stats (NEW 3-Column Grid) --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            /* FORCED 3 COLUMNS */
+            gap: 50px;
+            max-width: 1100px;
+            margin: 60px auto 0;
+        }
+
+        .chart-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s;
+        }
+
+        .chart-card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* SVG Circle Chart */
+        .progress-ring {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin-bottom: 20px;
+        }
+
+        .progress-ring__circle {
+            transition: stroke-dashoffset 1.5s ease-in-out;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+            filter: drop-shadow(0 0 8px var(--color-primary));
+        }
+
+        .progress-bg {
+            stroke: rgba(255, 255, 255, 0.1);
+        }
+
+        .chart-center-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Outfit';
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .chart-label {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            line-height: 1.4;
+            max-width: 240px;
+        }
+
+        /* --- Services --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 1200px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--color-surface);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--color-primary);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(59, 130, 246, 0.1);
+        }
+
+        .card-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 16px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-primary-light);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+        }
+
+        /* --- Industries --- */
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .industry-card {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 32px;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+            cursor: default;
+        }
+
+        .industry-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(59, 130, 246, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .industry-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* --- Animations for List Items --- */
+        .card li,
+        .partner-item,
+        .industry-card ul li {
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .card li:hover,
+        .industry-card ul li:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        /* --- Contact --- */
+        .contact-wrapper {
+            background: linear-gradient(135deg, var(--color-surface) 0%, rgba(2, 6, 23, 0.9) 100%);
+            border-radius: var(--radius-lg);
+            padding: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        /* Responsive */
+
+        /* Mobile Navigation Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1001;
+        }
+
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        /* Tablet Styles */
+        @media (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .card {
+                padding: 32px;
+            }
+
+            .contact-wrapper {
+                padding: 40px 30px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            :root {
+                --header-height: 70px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+                letter-spacing: -1px;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            .section-padding {
+                padding: 80px 0;
+            }
+
+            /* Header: hide nav on tablet */
+            header .container {
+                flex-wrap: wrap;
+            }
+
+            nav ul {
+                gap: 16px;
+            }
+
+            nav a {
+                font-size: 0.85rem;
+            }
+
+            header .btn-primary {
+                padding: 10px 20px;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            header .container {
+                position: relative;
+            }
+
+            nav {
+                position: fixed;
+                top: var(--header-height);
+                left: 0;
+                right: 0;
+                background: rgba(0, 18, 51, 0.98);
+                backdrop-filter: blur(20px);
+                padding: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: 0.3s;
+                z-index: 999;
+            }
+
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            nav a {
+                font-size: 1.1rem;
+                display: block;
+                padding: 10px;
+            }
+
+            header .btn-primary {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 100px !important;
+                padding-bottom: 60px !important;
+                min-height: auto !important;
+                justify-content: flex-start !important;
+            }
+
+            .hero .subtitle {
+                font-size: 0.85rem;
+                letter-spacing: 1px;
+                margin-top: 20px;
+                margin-bottom: 16px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+                letter-spacing: -0.5px;
+            }
+
+            .hero p {
+                font-size: 1rem !important;
+            }
+
+            .hero .btn-primary,
+            .hero .btn-secondary {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            /* Center the last stat item on mobile */
+            .stats-grid .chart-card[style*="grid-column"] {
+                grid-column: auto !important;
+            }
+
+            .progress-ring {
+                width: 140px;
+                height: 140px;
+            }
+
+            .progress-ring svg {
+                width: 100%;
+                height: 100%;
+            }
+
+            .chart-center-text {
+                font-size: 1.4rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .card {
+                padding: 24px;
+            }
+
+            .card h3 {
+                font-size: 1.2rem;
+            }
+
+            .industries-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .industry-card {
+                padding: 24px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: span 1;
+            }
+
+            .contact-wrapper {
+                padding: 30px 20px;
+            }
+
+            .contact-wrapper h2 {
+                font-size: 1.8rem !important;
+            }
+
+            .section-padding {
+                padding: 60px 0;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .logo-img {
+                height: 40px;
+            }
+        }
+
+        /* Small Mobile */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero .subtitle {
+                font-size: 0.8rem;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                padding: 12px 20px;
+                font-size: 0.85rem;
+            }
+
+            .card-icon {
+                width: 50px;
+                height: 50px;
+                margin-bottom: 20px;
+            }
+
+            .progress-ring {
+                width: 120px;
+                height: 120px;
+            }
+
+            .progress-ring svg {
+                width: 100%;
+                height: 100%;
+            }
+
+            .chart-center-text {
+                font-size: 1.3rem;
+            }
+
+            footer {
+                padding: 30px 0 !important;
+            }
+        }
+
+        /* --- Inline Grid Classes --- */
+        .last-mile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .partner-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Additional Mobile Overrides for Inline Styles */
+        @media (max-width: 768px) {
+
+            .last-mile-grid,
+            .partner-grid,
+            [style*="grid-template-columns: repeat(auto-fit"] {
+                display: grid !important;
+                grid-template-columns: 1fr !important;
+                gap: 16px !important;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .hero-buttons .btn-primary,
+            .hero-buttons .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            /* Fix inline font sizes on mobile */
+            [style*="font-size: 2.8rem"],
+            [style*="font-size: 2.5rem"] {
+                font-size: 1.8rem !important;
+            }
+
+            [style*="font-size: 1.3rem"] {
+                font-size: 1rem !important;
+            }
+
+            /* Fix section margins on mobile */
+            [style*="margin-bottom: 60px"] {
+                margin-bottom: 30px !important;
+            }
+
+            [style*="margin-bottom: 50px"] {
+                margin-bottom: 30px !important;
+            }
+
+            /* Fix padding for contact section */
+            #contact {
+                padding-bottom: 60px !important;
+            }
+
+            /* Industry card list items */
+            .industry-card ul {
+                padding-left: 0;
+            }
+
+            .industry-card ul li {
+                padding: 4px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .last-mile-grid,
+            .partner-grid {
+                gap: 12px !important;
+            }
+
+            /* Smaller cards on very small screens */
+            .card[style*="padding: 32px"] {
+                padding: 20px !important;
+            }
+
+            .industry-card h4 {
+                font-size: 1.1rem;
+            }
+
+            .card h4 {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="network-bg"></div>
+    <div class="overlay"></div>
+
+    <header>
+        <div class="container">
+            <a href="#" class="logo">
+                <img src="logo_white.png" alt="Logo" class="logo-img">
+            </a>
+            <button class="mobile-menu-toggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="#results">Impact</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#industries">Industries</a></li>
+                    <li><a href="#partner">Why Us</a></li>
+                </ul>
+            </nav>
+            <a href="#contact" class="btn-primary">Book Audit</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero container fade-in-up">
+            <p class="subtitle hover-glow">Where Data, AI & Action Create Real Business Impact</p>
+            <h1>Scale your business<br>continuously with <span style="color:var(--color-primary-light)">AI Agents</span>
+            </h1>
+            <p style="font-size: 1.25rem; max-width: 700px; margin: 0 auto 40px;">We don’t just build AI. We turn
+                predictions into actions that transform your operations.</p>
+
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">Book a Data & AI Readiness Audit</a>
+                <a href="assessment.html" class="btn-secondary">
+                    Pre-Evaluate Data maturity (5 min) <i data-lucide="arrow-right" size="18"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- The Last Mile of AI -->
+        <section class="section-padding"
+            style="background: linear-gradient(180deg, transparent 0%, rgba(59,130,246,0.05) 50%, transparent 100%);">
+            <div class="container text-center fade-in-up">
+                <h2 style="font-size: 2.8rem; margin-bottom: 24px;">The Last Mile of AI</h2>
+                <p style="font-size: 1.3rem; color: var(--color-text-muted); max-width: 700px; margin: 0 auto 50px;">
+                    AI creates value when predictions trigger <strong style="color: white;">real actions</strong>. We
+                    specialize in:
+                </p>
+                <div class="last-mile-grid">
+                    <div class="card" style="text-align: left; padding: 32px;">
+                        <div class="card-icon"><i data-lucide="workflow"></i></div>
+                        <h4 style="margin-bottom: 12px;">Integrating AI into live business workflows</h4>
+                        <p style="color: var(--color-text-muted);">Embedding intelligence directly into your daily
+                            operations.</p>
+                    </div>
+                    <div class="card" style="text-align: left; padding: 32px;">
+                        <div class="card-icon"><i data-lucide="target"></i></div>
+                        <h4 style="margin-bottom: 12px;">Connecting predictions to actions</h4>
+                        <p style="color: var(--color-text-muted);">Leading to measurable, quantifiable results.</p>
+                    </div>
+                    <div class="card" style="text-align: left; padding: 32px;">
+                        <div class="card-icon"><i data-lucide="refresh-cw"></i></div>
+                        <h4 style="margin-bottom: 12px;">Creating loops of continuous improvement</h4>
+                        <p style="color: var(--color-text-muted);">Unleash the power of your data.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section (3 Columns) -->
+        <section id="results" class="section-padding">
+            <div class="container">
+                <div class="section-header text-center fade-in-up" style="margin-bottom: 60px;">
+                    <h2>Concrete Results of Adopting AI</h2>
+                </div>
+
+                <div class="stats-grid">
+                    <!-- Item 1 -->
+                    <div class="chart-card fade-in-up">
+                        <div class="progress-ring">
+                            <svg width="160" height="160" viewBox="0 0 160 160">
+                                <circle class="progress-bg" stroke="rgba(255,255,255,0.1)" stroke-width="8"
+                                    fill="transparent" r="70" cx="80" cy="80" />
+                                <circle class="progress-ring__circle" stroke="#3b82f6" stroke-width="8"
+                                    stroke-linecap="round" fill="transparent" r="70" cx="80" cy="80"
+                                    style="stroke-dasharray: 440; stroke-dashoffset: 440;" data-percent="35" />
+                            </svg>
+                            <div class="chart-center-text">35%</div>
+                        </div>
+                        <p class="chart-label hover-glow">Reduction in stockouts<br>(Retail)</p>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="chart-card fade-in-up" style="transition-delay: 100ms;">
+                        <div class="progress-ring">
+                            <svg width="160" height="160" viewBox="0 0 160 160">
+                                <circle class="progress-bg" stroke="rgba(255,255,255,0.1)" stroke-width="8"
+                                    fill="transparent" r="70" cx="80" cy="80" />
+                                <circle class="progress-ring__circle" stroke="#60a5fa" stroke-width="8"
+                                    stroke-linecap="round" fill="transparent" r="70" cx="80" cy="80"
+                                    style="stroke-dasharray: 440; stroke-dashoffset: 440;" data-percent="18" />
+                            </svg>
+                            <div class="chart-center-text">18%</div>
+                        </div>
+                        <p class="chart-label hover-glow">Churn reduction<br>(Luxury & Telco)</p>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="chart-card fade-in-up" style="transition-delay: 200ms;">
+                        <div class="progress-ring">
+                            <svg width="160" height="160" viewBox="0 0 160 160">
+                                <circle class="progress-bg" stroke="rgba(255,255,255,0.1)" stroke-width="8"
+                                    fill="transparent" r="70" cx="80" cy="80" />
+                                <circle class="progress-ring__circle" stroke="#3b82f6" stroke-width="8"
+                                    stroke-linecap="round" fill="transparent" r="70" cx="80" cy="80"
+                                    style="stroke-dasharray: 440; stroke-dashoffset: 440;" data-percent="30" />
+                            </svg>
+                            <div class="chart-center-text">20-40%</div>
+                        </div>
+                        <p class="chart-label hover-glow">Overstock reduction<br>(CPG)</p>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="chart-card fade-in-up">
+                        <div class="progress-ring">
+                            <svg width="160" height="160" viewBox="0 0 160 160">
+                                <circle class="progress-bg" stroke="rgba(255,255,255,0.1)" stroke-width="8"
+                                    fill="transparent" r="70" cx="80" cy="80" />
+                                <circle class="progress-ring__circle" stroke="#60a5fa" stroke-width="8"
+                                    stroke-linecap="round" fill="transparent" r="70" cx="80" cy="80"
+                                    style="stroke-dasharray: 440; stroke-dashoffset: 440;" data-percent="70" />
+                            </svg>
+                            <div class="chart-center-text">70%</div>
+                        </div>
+                        <p class="chart-label hover-glow">Faster fraud response<br>(Financial)</p>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="chart-card fade-in-up" style="transition-delay: 100ms;">
+                        <div class="progress-ring">
+                            <svg width="160" height="160" viewBox="0 0 160 160">
+                                <circle class="progress-bg" stroke="rgba(255,255,255,0.1)" stroke-width="8"
+                                    fill="transparent" r="70" cx="80" cy="80" />
+                                <circle class="progress-ring__circle" stroke="#10b981" stroke-width="8"
+                                    stroke-linecap="round" fill="transparent" r="70" cx="80" cy="80"
+                                    style="stroke-dasharray: 440; stroke-dashoffset: 440;" data-percent="90" />
+                            </svg>
+                            <div class="chart-center-text">5-10x</div>
+                        </div>
+                        <p class="chart-label hover-glow">Higher workflow adoption</p>
+                    </div>
+
+                    <!-- Item 6 -->
+                    <div class="chart-card fade-in-up" style="transition-delay: 200ms;">
+                        <div class="progress-ring">
+                            <svg width="160" height="160" viewBox="0 0 160 160">
+                                <circle class="progress-bg" stroke="rgba(255,255,255,0.1)" stroke-width="8"
+                                    fill="transparent" r="70" cx="80" cy="80" />
+                                <circle class="progress-ring__circle" stroke="#3b82f6" stroke-width="8"
+                                    stroke-linecap="round" fill="transparent" r="70" cx="80" cy="80"
+                                    style="stroke-dasharray: 440; stroke-dashoffset: 440;" data-percent="20" />
+                            </svg>
+                            <div class="chart-center-text">12-25%</div>
+                        </div>
+                        <p class="chart-label hover-glow">Sales uplift per advisor</p>
+                    </div>
+
+                    <!-- Item 7 (Centered in last row) -->
+                    <div class="chart-card fade-in-up" style="grid-column: 2 / span 1;">
+                        <div class="progress-ring">
+                            <svg width="160" height="160" viewBox="0 0 160 160">
+                                <circle class="progress-bg" stroke="rgba(255,255,255,0.1)" stroke-width="8"
+                                    fill="transparent" r="70" cx="80" cy="80" />
+                                <circle class="progress-ring__circle" stroke="#60a5fa" stroke-width="8"
+                                    stroke-linecap="round" fill="transparent" r="70" cx="80" cy="80"
+                                    style="stroke-dasharray: 440; stroke-dashoffset: 440;" data-percent="45" />
+                            </svg>
+                            <div class="chart-center-text">30-60%</div>
+                        </div>
+                        <p class="chart-label hover-glow">Faster decision cycles</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Tailored for Your Industries -->
+        <section id="industries" class="section-padding">
+            <div class="container">
+                <div class="section-header text-center fade-in-up" style="margin-bottom: 60px;">
+                    <h2>AI tailored for<br>your industries.</h2>
+                </div>
+                <div class="industries-grid">
+                    <!-- Retail & Luxury -->
+                    <div class="industry-card fade-in-up">
+                        <h4><i data-lucide="gem" style="color: var(--color-primary-light);"></i> Retail & Luxury</h4>
+                        <ul style="color: var(--color-text-muted);">
+                            <li>AI-powered clienteling & personalization</li>
+                            <li>VIP churn & retention workflows</li>
+                            <li>Stockout prediction</li>
+                            <li>Dynamic assortment & pricing</li>
+                            <li>AI agents for store operations</li>
+                        </ul>
+                    </div>
+                    <!-- Consumer Goods (CPG) -->
+                    <div class="industry-card fade-in-up">
+                        <h4><i data-lucide="package" style="color: var(--color-primary-light);"></i> Consumer Goods
+                            (CPG)</h4>
+                        <ul style="color: var(--color-text-muted);">
+                            <li>Demand forecasting & production optimization</li>
+                            <li>Promotion effectiveness modeling</li>
+                            <li>Logistics & route optimization</li>
+                            <li>Distributor performance insights</li>
+                        </ul>
+                    </div>
+                    <!-- Healthcare & Life Sciences -->
+                    <div class="industry-card fade-in-up">
+                        <h4><i data-lucide="heart-pulse" style="color: var(--color-primary-light);"></i> Healthcare &
+                            Life Sciences</h4>
+                        <ul style="color: var(--color-text-muted);">
+                            <li>Patient flow prediction</li>
+                            <li>AI augmented Patient Journey</li>
+                            <li>Therapy adherence analytics</li>
+                            <li>Medical field force optimization</li>
+                            <li>Knowledge automation</li>
+                        </ul>
+                    </div>
+                    <!-- Financial -->
+                    <div class="industry-card fade-in-up">
+                        <h4><i data-lucide="landmark" style="color: var(--color-primary-light);"></i> Financial</h4>
+                        <ul style="color: var(--color-text-muted);">
+                            <li>Fraud detection</li>
+                            <li>Risk scoring & early-warning alerts</li>
+                            <li>Regulatory reporting automation</li>
+                            <li>Customer insights & segmentation</li>
+                        </ul>
+                    </div>
+                    <!-- Transport & Logistics -->
+                    <div class="industry-card fade-in-up">
+                        <h4><i data-lucide="truck" style="color: var(--color-primary-light);"></i> Transport & Logistics
+                        </h4>
+                        <ul style="color: var(--color-text-muted);">
+                            <li>Route optimisation & real-time fleet visibility</li>
+                            <li>Demand-driven capacity planning</li>
+                            <li>Automated warehouse & inventory workflows</li>
+                            <li>Predictive maintenance for vehicles and equipment</li>
+                        </ul>
+                    </div>
+                    <!-- Telco & Subscription -->
+                    <div class="industry-card fade-in-up">
+                        <h4><i data-lucide="wifi" style="color: var(--color-primary-light);"></i> Telco & Subscription
+                        </h4>
+                        <ul style="color: var(--color-text-muted);">
+                            <li>Churn prevention workflows</li>
+                            <li>Real-time retention offers</li>
+                            <li>Network anomaly detection</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services" class="section-padding container">
+            <div class="section-header text-center fade-in-up" style="margin-bottom: 60px;">
+                <h2>Scale your business effectively</h2>
+                <p style="color: var(--color-text-muted);">Adaptive solutions for the modern enterprise</p>
+            </div>
+            <div class="services-grid">
+                <div class="card fade-in-up">
+                    <div class="card-icon"><i data-lucide="bot"></i></div>
+                    <h3 class="hover-glow">Agentic AI & Automation</h3>
+                    <ul>
+                        <li>AI agents for operations, retail, HR</li>
+                        <li>Generative AI for knowledge</li>
+                        <li>Predictive churn, demand forecasting</li>
+                        <li>Fraud & anomaly detection</li>
+                    </ul>
+                </div>
+                <!-- ... (Repeat logic for other cards, simplifying for brevity in this tool call, but ensuring structure remains) -->
+                <div class="card fade-in-up">
+                    <div class="card-icon"><i data-lucide="database"></i></div>
+                    <h3 class="hover-glow">CRM & Agentforce AI</h3>
+                    <ul>
+                        <li>Data Cloud activation</li>
+                        <li>Agentforce deployment</li>
+                        <li>CDP integration</li>
+                        <li>Omnichannel engagement</li>
+                    </ul>
+                </div>
+                <div class="card fade-in-up">
+                    <div class="card-icon"><i data-lucide="users"></i></div>
+                    <h3 class="hover-glow">Change Management</h3>
+                    <ul>
+                        <li>Executive training</li>
+                        <li>Business team enablement</li>
+                        <li>Impact KPIs</li>
+                    </ul>
+                </div>
+                <div class="card fade-in-up">
+                    <div class="card-icon"><i data-lucide="server"></i></div>
+                    <h3 class="hover-glow">Data Engineering</h3>
+                    <ul>
+                        <li>Data consolidation</li>
+                        <li>Lakehouse / Databricks</li>
+                        <li>Real-time streaming</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Partner with BayBridgeDigital? -->
+        <section id="partner" class="section-padding"
+            style="background: linear-gradient(180deg, rgba(59,130,246,0.03) 0%, transparent 100%);">
+            <div class="container">
+                <div class="section-header text-center fade-in-up" style="margin-bottom: 60px;">
+                    <h2>Why partner with BayBridgeDigital?</h2>
+                    <p style="color: var(--color-text-muted); max-width: 700px; margin: 20px auto 0;">We help
+                        organisations turn data and AI into measurable business outcomes – from strategy to last-mile
+                        execution.</p>
+                </div>
+                <div class="partner-grid">
+                    <div class="card fade-in-up" style="padding: 32px;">
+                        <div class="card-icon"><i data-lucide="rocket"></i></div>
+                        <h4 style="margin-bottom: 8px;">End-to-end execution</h4>
+                        <p style="color: var(--color-text-muted);">From strategy and data foundations to AI, workflows,
+                            and user adoption.</p>
+                    </div>
+                    <div class="card fade-in-up" style="padding: 32px;">
+                        <div class="card-icon"><i data-lucide="cloud"></i></div>
+                        <h4 style="margin-bottom: 8px;">Deep Salesforce & CRM expertise</h4>
+                        <p style="color: var(--color-text-muted);">Summit-level skills across Salesforce clouds, with
+                            strong industry blueprints.</p>
+                    </div>
+                    <div class="card fade-in-up" style="padding: 32px;">
+                        <div class="card-icon"><i data-lucide="brain-circuit"></i></div>
+                        <h4 style="margin-bottom: 8px;">AI brought to the last mile</h4>
+                        <p style="color: var(--color-text-muted);">Operationalising AI directly in CRM, operations, and
+                            frontline workflows.</p>
+                    </div>
+                    <div class="card fade-in-up" style="padding: 32px;">
+                        <div class="card-icon"><i data-lucide="shield-check"></i></div>
+                        <h4 style="margin-bottom: 8px;">Enterprise-grade engineering</h4>
+                        <p style="color: var(--color-text-muted);">Secure integrations and scalable cloud architectures
+                            for large organisations.</p>
+                    </div>
+                    <div class="card fade-in-up" style="padding: 32px;">
+                        <div class="card-icon"><i data-lucide="globe"></i></div>
+                        <h4 style="margin-bottom: 8px;">European footprint</h4>
+                        <p style="color: var(--color-text-muted);">Teams close to your markets, combining near-shore
+                            delivery with local expertise.</p>
+                    </div>
+                    <div class="card fade-in-up" style="padding: 32px;">
+                        <div class="card-icon"><i data-lucide="trophy"></i></div>
+                        <h4 style="margin-bottom: 8px;">Proven impact across industries</h4>
+                        <p style="color: var(--color-text-muted);">Retail, luxury, CPG, financial services, and
+                            healthcare.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Last CTA / Contact -->
+        <section id="contact" class="container" style="padding-bottom: 100px;">
+            <div class="contact-wrapper fade-in-up">
+                <div class="text-center">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Dive into<br>limitless opportunities.</h2>
+                    <p
+                        style="color: var(--color-text-muted); margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto;">
+                        Let BayBridgeDigital be the cornerstone of your customer strategy. Whether your goal is to win
+                        new clients, deliver exceptional service, or strengthen customer loyalty, our Salesforce‑powered
+                        solutions and Agentic AI expertise provide you with all the tools you need for
+                        success.<br><br><strong style="color: white;">Start your journey with us and watch your business
+                            thrive.</strong></p>
+                </div>
+                <form id="contactForm" class="form-grid" onsubmit="handleContactSubmit(event)">
+                    <div class="form-group"><input type="text" id="contactFirstName" placeholder="First Name" required>
+                    </div>
+                    <div class="form-group"><input type="text" id="contactLastName" placeholder="Last Name" required>
+                    </div>
+                    <div class="form-group full-width"><input type="email" id="contactEmail" placeholder="Email Address"
+                            required></div>
+                    <div class="form-group"><input type="tel" id="contactPhone" placeholder="Phone"></div>
+                    <div class="form-group"><input type="text" id="contactJobTitle" placeholder="Job Title"></div>
+                    <div class="form-group full-width"><input type="text" id="contactCompany" placeholder="Company"
+                            required></div>
+                    <div class="full-width" style="margin-top: 20px; display: flex; justify-content: center;">
+                        <div class="g-recaptcha" data-sitekey="6Ld5J1gsAAAAAO6rgAYs7IK1YdBgAIuNA227WO76"></div>
+                    </div>
+                    <div class="full-width" style="margin-top: 20px;">
+                        <button type="submit" class="btn-primary"
+                            style="width: 100%; height: 50px; font-size: 1.1rem; cursor: pointer; border: none;">Start
+                            your journey</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container text-center"
+        style="padding: 40px 0; border-top: 1px solid rgba(255,255,255,0.1); color: #64748b;">
+        <p>&copy; 2025 BayBridgeDigital. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Scroll to top on page load
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        window.scrollTo(0, 0);
+
+        lucide.createIcons();
+
+        // Smooth count-up animation
+        function animateValue(element, finalText, duration = 1500) {
+            const hasDash = finalText.includes('-');
+
+            if (hasDash) {
+                // Range like "20-40%" or "5-10x"
+                const match = finalText.match(/(\d+)-(\d+)(\D*)/);
+                if (match) {
+                    animateRange(element, parseInt(match[1]), parseInt(match[2]), match[3] || '', duration);
+                    return;
+                }
+            }
+
+            // Extract number from text
+            const numMatch = finalText.match(/(\d+)/);
+            if (!numMatch) {
+                element.textContent = finalText;
+                return;
+            }
+
+            const targetNum = parseInt(numMatch[1]);
+            const prefix = finalText.substring(0, finalText.indexOf(numMatch[1]));
+            const suffix = finalText.substring(finalText.indexOf(numMatch[1]) + numMatch[1].length);
+
+            const startTime = performance.now();
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3); // Ease out cubic
+                const current = Math.floor(eased * targetNum);
+
+                element.textContent = prefix + current + suffix;
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    element.textContent = finalText;
+                }
+            }
+
+            requestAnimationFrame(update);
+        }
+
+        function animateRange(element, startNum, endNum, suffix, duration) {
+            const startTime = performance.now();
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+
+                const c1 = Math.floor(eased * startNum);
+                const c2 = Math.floor(eased * endNum);
+                element.textContent = c1 + '-' + c2 + suffix;
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    element.textContent = startNum + '-' + endNum + suffix;
+                }
+            }
+
+            requestAnimationFrame(update);
+        }
+
+        // Intersection Observer for Scroll Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+
+                    // Trigger Circle Animation if it's a chart card
+                    const circle = entry.target.querySelector('.progress-ring__circle');
+                    if (circle) {
+                        const radius = circle.r.baseVal.value;
+                        const circumference = radius * 2 * Math.PI;
+                        const percent = circle.getAttribute('data-percent');
+                        const offset = circumference - (percent / 100) * circumference;
+
+                        circle.style.strokeDashoffset = offset;
+                    }
+
+                    // Trigger count-up animation for stat numbers
+                    const statText = entry.target.querySelector('.chart-center-text');
+                    if (statText && !statText.dataset.animated) {
+                        statText.dataset.animated = 'true';
+                        const finalValue = statText.textContent;
+                        statText.textContent = '0';
+                        animateValue(statText, finalValue, 1800);
+                    }
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+        // Mobile Menu Toggle
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        const nav = document.querySelector('nav');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            mobileMenuToggle.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a nav link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                mobileMenuToggle.classList.remove('active');
+            });
+        });
+
+        // Handle Contact Form Submission with EmailJS
+        async function handleContactSubmit(e) {
+            e.preventDefault();
+
+            // Verify Captcha
+            const captchaResponse = grecaptcha.getResponse();
+            if (captchaResponse.length === 0) {
+                alert(window.currentLang === 'fr' ? "Veuillez cocher la case 'Je ne suis pas un robot'." : "Please check the 'I am not a robot' box.");
+                return;
+            }
+
+            const firstName = document.getElementById('contactFirstName').value;
+            const lastName = document.getElementById('contactLastName').value;
+            const email = document.getElementById('contactEmail').value;
+            const phone = document.getElementById('contactPhone').value;
+            const jobTitle = document.getElementById('contactJobTitle').value;
+            const company = document.getElementById('contactCompany').value;
+            const name = `${firstName} ${lastName}`;
+
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = 'Sending...';
+            btn.disabled = true;
+
+            try {
+                await emailjs.send('service_xzer3nt', 'template_795voxk', {
+                    first_name: firstName,
+                    last_name: lastName,
+                    from_name: name,
+                    from_email: email,
+                    phone: phone || 'Non renseigné',
+                    job_title: jobTitle || 'Non renseigné',
+                    company: company,
+                    timestamp: new Date().toLocaleString('fr-FR')
+                });
+
+                btn.innerHTML = '✓ Sent Successfully!';
+                btn.style.background = '#22c55e';
+
+                // Reset form
+                e.target.reset();
+
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = '';
+                    btn.disabled = false;
+                }, 3000);
+
+            } catch (error) {
+                console.error('EmailJS error:', error);
+                btn.innerHTML = '✗ Error - Try Again';
+                btn.style.background = '#ef4444';
+
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = '';
+                    btn.disabled = false;
+                }, 3000);
+            }
+        }
+    </script>
+</body>
+
+</html>
